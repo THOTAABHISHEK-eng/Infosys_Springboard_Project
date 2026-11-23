@@ -1,0 +1,84 @@
+{
+  "session_id": "session_2026-11-18_14-15-19",
+  "start_time": "2026-11-18T14:15:19",
+  "end_time": null,
+  "total_session_seconds": 0,
+  "total_active_seconds": 0,
+  "total_idle_seconds": 0,
+  "status": "in_progress",
+  "events": [
+    {
+      "app_name": "Antigravity IDE.exe",
+      "window_title": "infosys_springboard - Antigravity IDE - popup.js",
+      "category": "Other",
+      "start_time": "2026-11-18T14:15:19",
+      "end_time": "2026-11-18T14:15:20",
+      "duration_seconds": 1,
+      "idle_seconds": 0,
+      "active_seconds": 1,
+      "is_switch": true,
+      "event_id": 1
+    },
+    {
+      "app_name": "brave.exe",
+      "window_title": "What If You Built A Gorilla That Lives In The Snow!? 😳🦍 #shorts - YouTube - Brave",
+      "category": "Entertainment",
+      "start_time": "2026-11-18T14:15:20",
+      "end_time": "2026-11-18T14:15:21",
+      "duration_seconds": 1,
+      "idle_seconds": 0,
+      "active_seconds": 1,
+      "is_switch": true,
+      "event_id": 2
+    },
+    {
+      "app_name": "brave.exe",
+      "window_title": "#anime #animation #animeedit #animatry #animals - YouTube - Brave",
+      "category": "Entertainment",
+      "start_time": "2026-11-18T14:15:21",
+      "end_time": "2026-11-18T14:15:37",
+      "duration_seconds": 16,
+      "idle_seconds": 0,
+      "active_seconds": 16,
+      "is_switch": true,
+      "event_id": 3
+    },
+    {
+      "app_name": "explorer.exe",
+      "window_title": "[No Title]",
+      "category": "Other",
+      "start_time": "2026-11-18T14:15:37",
+      "end_time": "2026-11-18T14:15:39",
+      "duration_seconds": 2,
+      "idle_seconds": 0,
+      "active_seconds": 2,
+      "is_switch": true,
+      "event_id": 4
+    },
+    {
+      "app_name": "explorer.exe",
+      "window_title": "Task Switching",
+      "category": "Other",
+      "start_time": "2026-11-18T14:15:39",
+      "end_time": "2026-11-18T14:15:40",
+      "duration_seconds": 1,
+      "idle_seconds": 0,
+      "active_seconds": 1,
+      "is_switch": true,
+      "event_id": 5
+    }
+  ],
+  "current_activity": {
+    "app_name": "explorer.exe",
+    "window_title": "Task Switching",
+    "category": "Other",
+    "start_time": "2026-11-18T14:15:39",
+    "end_time": "2026-11-18T14:15:39",
+    "duration_seconds": 0,
+    "idle_seconds": 0,
+    "active_seconds": 0,
+    "is_switch": false
+  },
+  "live_focus_score": 42.4,
+  "live_rating": "Average"
+}

@@ -1,0 +1,202 @@
+{
+  "session_id": "session_2026-11-18_17-23-08",
+  "start_time": "2026-11-18T17:23:08",
+  "end_time": "2026-11-18T17:23:23",
+  "total_session_seconds": 17,
+  "total_active_seconds": 17,
+  "total_idle_seconds": 0,
+  "status": "completed",
+  "events": [
+    {
+      "app_name": "Code",
+      "process_name": "Code.exe",
+      "window_title": "session_2026-11-18_17-20-51.json - focus_combine - Visual Studio Code",
+      "domain": "desktop",
+      "category": "Development",
+      "start_time": "2026-11-18T17:23:08",
+      "end_time": "2026-11-18T17:23:10",
+      "duration_seconds": 2,
+      "idle_seconds": 0,
+      "active_seconds": 2,
+      "is_switch": true,
+      "event_id": 1
+    },
+    {
+      "app_name": "Explorer",
+      "process_name": "explorer.exe",
+      "window_title": "Task Switching",
+      "domain": "desktop",
+      "category": "Other",
+      "start_time": "2026-11-18T17:23:10",
+      "end_time": "2026-11-18T17:23:11",
+      "duration_seconds": 2,
+      "idle_seconds": 0,
+      "active_seconds": 2,
+      "is_switch": true,
+      "event_id": 2
+    },
+    {
+      "app_name": "Meet - sdh-iycm-umw",
+      "process_name": "brave.exe",
+      "window_title": "Meet - sdh-iycm-umw - Brave",
+      "domain": "web",
+      "category": "Other",
+      "start_time": "2026-11-18T17:23:11",
+      "end_time": "2026-11-18T17:23:13",
+      "duration_seconds": 2,
+      "idle_seconds": 0,
+      "active_seconds": 2,
+      "is_switch": true,
+      "event_id": 3
+    },
+    {
+      "app_name": "ChatGPT",
+      "process_name": "brave.exe",
+      "window_title": "ChatGPT - Brave",
+      "domain": "chatgpt.com",
+      "category": "Development",
+      "start_time": "2026-11-18T17:23:13",
+      "end_time": "2026-11-18T17:23:14",
+      "duration_seconds": 1,
+      "idle_seconds": 0,
+      "active_seconds": 1,
+      "is_switch": true,
+      "event_id": 4
+    },
+    {
+      "app_name": "YouTube",
+      "process_name": "brave.exe",
+      "window_title": "YouTube - Brave",
+      "domain": "youtube.com",
+      "category": "Entertainment",
+      "start_time": "2026-11-18T17:23:14",
+      "end_time": "2026-11-18T17:23:14",
+      "duration_seconds": 1,
+      "idle_seconds": 0,
+      "active_seconds": 1,
+      "is_switch": true,
+      "event_id": 5
+    },
+    {
+      "app_name": "Gmail",
+      "process_name": "brave.exe",
+      "window_title": "Milestone 2 Begins Today – Mandatory Session Attendance - thotaabhishek2006@gmail.com - Gmail - Brave",
+      "domain": "gmail.com",
+      "category": "Communication",
+      "start_time": "2026-11-18T17:23:14",
+      "end_time": "2026-11-18T17:23:15",
+      "duration_seconds": 1,
+      "idle_seconds": 0,
+      "active_seconds": 1,
+      "is_switch": true,
+      "event_id": 6
+    },
+    {
+      "app_name": "Meet - sdh-iycm-umw",
+      "process_name": "brave.exe",
+      "window_title": "Meet - sdh-iycm-umw - Brave",
+      "domain": "web",
+      "category": "Other",
+      "start_time": "2026-11-18T17:23:15",
+      "end_time": "2026-11-18T17:23:16",
+      "duration_seconds": 1,
+      "idle_seconds": 0,
+      "active_seconds": 1,
+      "is_switch": true,
+      "event_id": 7
+    },
+    {
+      "app_name": "ChatGPT",
+      "process_name": "brave.exe",
+      "window_title": "ChatGPT - Brave",
+      "domain": "chatgpt.com",
+      "category": "Development",
+      "start_time": "2026-11-18T17:23:16",
+      "end_time": "2026-11-18T17:23:17",
+      "duration_seconds": 1,
+      "idle_seconds": 0,
+      "active_seconds": 1,
+      "is_switch": true,
+      "event_id": 8
+    },
+    {
+      "app_name": "Explorer",
+      "process_name": "explorer.exe",
+      "window_title": "Task Switching",
+      "domain": "desktop",
+      "category": "Other",
+      "start_time": "2026-11-18T17:23:17",
+      "end_time": "2026-11-18T17:23:18",
+      "duration_seconds": 1,
+      "idle_seconds": 0,
+      "active_seconds": 1,
+      "is_switch": true,
+      "event_id": 9
+    },
+    {
+      "app_name": "Code",
+      "process_name": "Code.exe",
+      "window_title": "session_2026-11-18_17-20-51.json - focus_combine - Visual Studio Code",
+      "domain": "desktop",
+      "category": "Development",
+      "start_time": "2026-11-18T17:23:18",
+      "end_time": "2026-11-18T17:23:23",
+      "duration_seconds": 5,
+      "idle_seconds": 0,
+      "active_seconds": 5,
+      "is_switch": false,
+      "event_id": 10
+    }
+  ],
+  "summary": {
+    "focus_score": 97.1,
+    "rating": "Excellent",
+    "requires_recommendations": false,
+    "metrics": {
+      "total_session_seconds": 17,
+      "total_active_seconds": 17,
+      "total_idle_seconds": 0,
+      "idle_percentage": 0.0,
+      "total_switches": 9,
+      "switches_per_hour": 540.0,
+      "avg_dwell_seconds": 1.7,
+      "deep_focus_blocks": 0,
+      "longest_focus_streak_seconds": 5,
+      "distraction_percentage": 5.9,
+      "category_breakdown_seconds": {
+        "Development": 9,
+        "Communication": 1,
+        "Other": 6,
+        "Entertainment": 1
+      }
+    },
+    "penalties": {
+      "category_penalty": -2.9,
+      "switch_penalty": -0.0,
+      "idle_penalty": -0.0,
+      "dwell_penalty": -0.0,
+      "flow_bonus": 0.0
+    },
+    "distraction_diagnostics": {
+      "top_distraction_sources_seconds": {
+        "YouTube (YouTube - Brave)": 1
+      },
+      "frequent_switch_windows": {
+        "Explorer - Task Switching": 2,
+        "Meet - sdh-iycm-umw - Meet - sdh-iycm-umw - Brave": 2,
+        "ChatGPT - ChatGPT - Brave": 2
+      },
+      "interrupted_focus_attempts": []
+    }
+  },
+  "ai_insights": {
+    "where_distracted": "Attention loss was concentrated on YouTube (YouTube - Brave) (0.0m, 5.9% of total session time).",
+    "why_switching_happened": "High switching friction detected (540.0 switches/hr across 9 transitions). Rapid transitions observed around: Explorer - Task Switching, Meet - sdh-iycm-umw - Meet - sdh-iycm-umw - Brave.",
+    "focus_block_diagnosis": "Average task dwell was 2s per switch. Pre-schedule 25-minute Pomodoro intervals to build flow streaks.",
+    "actionable_recommendations": [
+      "Cap visits to entertainment platforms like YouTube during active work periods.",
+      "Consolidate research tabs into Chrome Tab Groups and minimize secondary browser windows.",
+      "Initiate dedicated 25-minute Pomodoro sprints using 'python main.py --pomodoro 25' to protect focus streaks."
+    ]
+  }
+}

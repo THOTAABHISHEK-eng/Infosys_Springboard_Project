@@ -1,0 +1,216 @@
+{
+  "session_id": "session_2026-11-18_17-20-51",
+  "start_time": "2026-11-18T17:20:51",
+  "end_time": "2026-11-18T17:21:15",
+  "total_session_seconds": 24,
+  "total_active_seconds": 24,
+  "total_idle_seconds": 0,
+  "status": "completed",
+  "events": [
+    {
+      "app_name": "Code",
+      "process_name": "Code.exe",
+      "window_title": "session_2026-11-18_17-16-53.json - focus_combine - Visual Studio Code",
+      "domain": "desktop",
+      "category": "Development",
+      "start_time": "2026-11-18T17:20:51",
+      "end_time": "2026-11-18T17:20:53",
+      "duration_seconds": 2,
+      "idle_seconds": 0,
+      "active_seconds": 2,
+      "is_switch": true,
+      "event_id": 1
+    },
+    {
+      "app_name": "Explorer",
+      "process_name": "explorer.exe",
+      "window_title": "Task Switching",
+      "domain": "desktop",
+      "category": "Other",
+      "start_time": "2026-11-18T17:20:53",
+      "end_time": "2026-11-18T17:20:53",
+      "duration_seconds": 1,
+      "idle_seconds": 0,
+      "active_seconds": 1,
+      "is_switch": true,
+      "event_id": 2
+    },
+    {
+      "app_name": "Google",
+      "process_name": "brave.exe",
+      "window_title": "meet.google.com is sharing a window.",
+      "domain": "google.com",
+      "category": "Communication",
+      "start_time": "2026-11-18T17:20:53",
+      "end_time": "2026-11-18T17:20:54",
+      "duration_seconds": 1,
+      "idle_seconds": 0,
+      "active_seconds": 1,
+      "is_switch": true,
+      "event_id": 3
+    },
+    {
+      "app_name": "Explorer",
+      "process_name": "explorer.exe",
+      "window_title": "Task Switching",
+      "domain": "desktop",
+      "category": "Other",
+      "start_time": "2026-11-18T17:20:54",
+      "end_time": "2026-11-18T17:20:55",
+      "duration_seconds": 1,
+      "idle_seconds": 0,
+      "active_seconds": 1,
+      "is_switch": true,
+      "event_id": 4
+    },
+    {
+      "app_name": "Meet - sdh-iycm-umw",
+      "process_name": "brave.exe",
+      "window_title": "Meet - sdh-iycm-umw - Brave",
+      "domain": "web",
+      "category": "Other",
+      "start_time": "2026-11-18T17:20:55",
+      "end_time": "2026-11-18T17:20:58",
+      "duration_seconds": 2,
+      "idle_seconds": 0,
+      "active_seconds": 2,
+      "is_switch": true,
+      "event_id": 5
+    },
+    {
+      "app_name": "New Tab",
+      "process_name": "brave.exe",
+      "window_title": "New Tab - Brave",
+      "domain": "web",
+      "category": "Other",
+      "start_time": "2026-11-18T17:20:58",
+      "end_time": "2026-11-18T17:21:01",
+      "duration_seconds": 3,
+      "idle_seconds": 0,
+      "active_seconds": 3,
+      "is_switch": true,
+      "event_id": 6
+    },
+    {
+      "app_name": "ChatGPT",
+      "process_name": "brave.exe",
+      "window_title": "ChatGPT - Brave",
+      "domain": "chatgpt.com",
+      "category": "Development",
+      "start_time": "2026-11-18T17:21:01",
+      "end_time": "2026-11-18T17:21:02",
+      "duration_seconds": 1,
+      "idle_seconds": 0,
+      "active_seconds": 1,
+      "is_switch": true,
+      "event_id": 7
+    },
+    {
+      "app_name": "New Tab",
+      "process_name": "brave.exe",
+      "window_title": "New Tab - Brave",
+      "domain": "web",
+      "category": "Other",
+      "start_time": "2026-11-18T17:21:02",
+      "end_time": "2026-11-18T17:21:04",
+      "duration_seconds": 2,
+      "idle_seconds": 0,
+      "active_seconds": 2,
+      "is_switch": true,
+      "event_id": 8
+    },
+    {
+      "app_name": "YouTube",
+      "process_name": "brave.exe",
+      "window_title": "YouTube - Brave",
+      "domain": "youtube.com",
+      "category": "Entertainment",
+      "start_time": "2026-11-18T17:21:04",
+      "end_time": "2026-11-18T17:21:06",
+      "duration_seconds": 3,
+      "idle_seconds": 0,
+      "active_seconds": 3,
+      "is_switch": true,
+      "event_id": 9
+    },
+    {
+      "app_name": "Explorer",
+      "process_name": "explorer.exe",
+      "window_title": "Task Switching",
+      "domain": "desktop",
+      "category": "Other",
+      "start_time": "2026-11-18T17:21:06",
+      "end_time": "2026-11-18T17:21:07",
+      "duration_seconds": 1,
+      "idle_seconds": 0,
+      "active_seconds": 1,
+      "is_switch": true,
+      "event_id": 10
+    },
+    {
+      "app_name": "Code",
+      "process_name": "Code.exe",
+      "window_title": "session_2026-11-18_17-16-53.json - focus_combine - Visual Studio Code",
+      "domain": "desktop",
+      "category": "Development",
+      "start_time": "2026-11-18T17:21:07",
+      "end_time": "2026-11-18T17:21:15",
+      "duration_seconds": 7,
+      "idle_seconds": 0,
+      "active_seconds": 7,
+      "is_switch": false,
+      "event_id": 11
+    }
+  ],
+  "summary": {
+    "focus_score": 94.5,
+    "rating": "Excellent",
+    "requires_recommendations": false,
+    "metrics": {
+      "total_session_seconds": 24,
+      "total_active_seconds": 24,
+      "total_idle_seconds": 0,
+      "idle_percentage": 0.0,
+      "total_switches": 10,
+      "switches_per_hour": 600.0,
+      "avg_dwell_seconds": 2.2,
+      "deep_focus_blocks": 0,
+      "longest_focus_streak_seconds": 7,
+      "distraction_percentage": 12.5,
+      "category_breakdown_seconds": {
+        "Development": 10,
+        "Communication": 1,
+        "Other": 10,
+        "Entertainment": 3
+      }
+    },
+    "penalties": {
+      "category_penalty": -5.5,
+      "switch_penalty": -0.0,
+      "idle_penalty": -0.0,
+      "dwell_penalty": -0.0,
+      "flow_bonus": 0.0
+    },
+    "distraction_diagnostics": {
+      "top_distraction_sources_seconds": {
+        "YouTube (YouTube - Brave)": 3
+      },
+      "frequent_switch_windows": {
+        "Explorer - Task Switching": 3,
+        "New Tab - New Tab - Brave": 2,
+        "Code - session_2026-11-18_17-16-53.json - ": 1
+      },
+      "interrupted_focus_attempts": []
+    }
+  },
+  "ai_insights": {
+    "where_distracted": "Attention loss was concentrated on YouTube (YouTube - Brave) (0.1m, 12.5% of total session time).",
+    "why_switching_happened": "High switching friction detected (600.0 switches/hr across 10 transitions). Rapid transitions observed around: Explorer - Task Switching, New Tab - New Tab - Brave.",
+    "focus_block_diagnosis": "Average task dwell was 2s per switch. Pre-schedule 25-minute Pomodoro intervals to build flow streaks.",
+    "actionable_recommendations": [
+      "Cap visits to entertainment platforms like YouTube during active work periods.",
+      "Consolidate research tabs into Chrome Tab Groups and minimize secondary browser windows.",
+      "Initiate dedicated 25-minute Pomodoro sprints using 'python main.py --pomodoro 25' to protect focus streaks."
+    ]
+  }
+}

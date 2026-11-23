@@ -281,6 +281,18 @@ document.addEventListener("DOMContentLoaded", () => {
     // Intelligent, rate-normalized, continuous deduction & flow resilience engine
     function computeFocusScore(state) {
         if (!state) return { score: 100, isCalibrating: true, elapsed: 0, deductions: { tab_switching: 0, category_usage: 0, idle_time: 0, focus_sessions: 0, flow_bonus: 0 } };
+
+        // Unified Attention Engine live focus score synchronization
+        if (state.live_focus_score !== undefined || state.focus_score !== undefined) {
+            const sc = Math.round(state.live_focus_score !== undefined ? state.live_focus_score : state.focus_score);
+            return {
+                score: sc,
+                isCalibrating: false,
+                elapsed: 60,
+                deductions: state.deductions || { tab_switching: 0, category_usage: 0, idle_time: 0, focus_sessions: 0, flow_bonus: 0 }
+            };
+        }
+
         const switches = state.totalTabSwitches || 0;
         const siteUsage = state.siteUsage || {};
         const sites = Object.values(siteUsage);
@@ -372,7 +384,14 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
     function focusGradeLabel(score) {
-        if (score > 80) return { label: "Excellent", color: "#10b981" };
+        if (latestState && latestState.live_rating) {
+            const lr = latestState.live_rating;
+            if (lr === "Excellent") return { label: "Excellent", color: "#10b981" };
+            if (lr === "Good") return { label: "Good", color: "#3b82f6" };
+            if (lr === "Fair" || lr === "Average") return { label: lr, color: "#f59e0b" };
+            if (lr === "Poor" || lr === "Needs Work") return { label: lr, color: "#ef4444" };
+        }
+        if (score >= 80) return { label: "Excellent", color: "#10b981" };
         if (score >= 60) return { label: "Good", color: "#3b82f6" };
         if (score >= 40) return { label: "Fair", color: "#f59e0b" };
         return { label: "Needs Work", color: "#ef4444" };
@@ -704,7 +723,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
         // Filter by Search Query
         if (searchQuery) {
-            sites = sites.filter(s => 
+            sites = sites.filter(s =>
                 (s.name && s.name.toLowerCase().includes(searchQuery)) ||
                 (s.domain && s.domain.toLowerCase().includes(searchQuery))
             );
@@ -964,7 +983,10 @@ document.addEventListener("DOMContentLoaded", () => {
             "idleProgressSeconds",
             "idleTimeSeconds",
             "isWindowFocused",
-            "lastActiveTime"
+            "lastActiveTime",
+            "live_focus_score",
+            "focus_score",
+            "live_rating"
         ], res => {
             historyByDate = res.historyByDate || {};
             latestState = {
@@ -979,7 +1001,10 @@ document.addEventListener("DOMContentLoaded", () => {
                 totalIdleSec: res.totalIdleSec || 0,
                 idleProgressSeconds: res.idleProgressSeconds || 0,
                 idleTimeSeconds: res.idleTimeSeconds || 0,
-                lastActiveTime: res.lastActiveTime || Date.now()
+                lastActiveTime: res.lastActiveTime || Date.now(),
+                live_focus_score: res.live_focus_score !== undefined ? res.live_focus_score : res.focus_score,
+                focus_score: res.focus_score !== undefined ? res.focus_score : res.live_focus_score,
+                live_rating: res.live_rating || "Excellent"
             };
             applyDateFilter();
         });

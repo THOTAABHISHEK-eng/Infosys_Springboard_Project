@@ -1,0 +1,184 @@
+{
+  "session_id": "session_2026-11-18_17-14-35",
+  "start_time": "2026-11-18T17:14:35",
+  "end_time": "2026-11-18T17:15:46",
+  "total_session_seconds": 72,
+  "total_active_seconds": 72,
+  "total_idle_seconds": 0,
+  "status": "completed",
+  "events": [
+    {
+      "app_name": "Code",
+      "process_name": "Code.exe",
+      "window_title": "Welcome - focus_combine - Visual Studio Code",
+      "domain": "desktop",
+      "category": "Development",
+      "start_time": "2026-11-18T17:14:35",
+      "end_time": "2026-11-18T17:14:41",
+      "duration_seconds": 6,
+      "idle_seconds": 0,
+      "active_seconds": 6,
+      "is_switch": true,
+      "event_id": 1
+    },
+    {
+      "app_name": "Explorer",
+      "process_name": "explorer.exe",
+      "window_title": "Task Switching",
+      "domain": "desktop",
+      "category": "Other",
+      "start_time": "2026-11-18T17:14:41",
+      "end_time": "2026-11-18T17:14:42",
+      "duration_seconds": 1,
+      "idle_seconds": 0,
+      "active_seconds": 1,
+      "is_switch": true,
+      "event_id": 2
+    },
+    {
+      "app_name": "Notepad",
+      "process_name": "Notepad.exe",
+      "window_title": "what did we discuss yesterdaay.txt - Notepad",
+      "domain": "desktop",
+      "category": "Other",
+      "start_time": "2026-11-18T17:14:42",
+      "end_time": "2026-11-18T17:14:43",
+      "duration_seconds": 1,
+      "idle_seconds": 0,
+      "active_seconds": 1,
+      "is_switch": true,
+      "event_id": 3
+    },
+    {
+      "app_name": "Explorer",
+      "process_name": "explorer.exe",
+      "window_title": "Task Switching",
+      "domain": "desktop",
+      "category": "Other",
+      "start_time": "2026-11-18T17:14:43",
+      "end_time": "2026-11-18T17:14:43",
+      "duration_seconds": 1,
+      "idle_seconds": 0,
+      "active_seconds": 1,
+      "is_switch": true,
+      "event_id": 4
+    },
+    {
+      "app_name": "Meet - sdh-iycm-umw",
+      "process_name": "brave.exe",
+      "window_title": "Meet - sdh-iycm-umw - Brave",
+      "domain": "web",
+      "category": "Other",
+      "start_time": "2026-11-18T17:14:43",
+      "end_time": "2026-11-18T17:14:44",
+      "duration_seconds": 1,
+      "idle_seconds": 0,
+      "active_seconds": 1,
+      "is_switch": true,
+      "event_id": 5
+    },
+    {
+      "app_name": "Code",
+      "process_name": "Code.exe",
+      "window_title": "Welcome - focus_combine - Visual Studio Code",
+      "domain": "desktop",
+      "category": "Development",
+      "start_time": "2026-11-18T17:14:44",
+      "end_time": "2026-11-18T17:14:48",
+      "duration_seconds": 5,
+      "idle_seconds": 0,
+      "active_seconds": 5,
+      "is_switch": true,
+      "event_id": 6
+    },
+    {
+      "app_name": "Meet - sdh-iycm-umw",
+      "process_name": "brave.exe",
+      "window_title": "Meet - sdh-iycm-umw - Brave",
+      "domain": "web",
+      "category": "Other",
+      "start_time": "2026-11-18T17:14:48",
+      "end_time": "2026-11-18T17:15:41",
+      "duration_seconds": 53,
+      "idle_seconds": 0,
+      "active_seconds": 53,
+      "is_switch": true,
+      "event_id": 7
+    },
+    {
+      "app_name": "Explorer",
+      "process_name": "explorer.exe",
+      "window_title": "Task Switching",
+      "domain": "desktop",
+      "category": "Other",
+      "start_time": "2026-11-18T17:15:41",
+      "end_time": "2026-11-18T17:15:43",
+      "duration_seconds": 2,
+      "idle_seconds": 0,
+      "active_seconds": 2,
+      "is_switch": true,
+      "event_id": 8
+    },
+    {
+      "app_name": "Code",
+      "process_name": "Code.exe",
+      "window_title": "Welcome - focus_combine - Visual Studio Code",
+      "domain": "desktop",
+      "category": "Development",
+      "start_time": "2026-11-18T17:15:43",
+      "end_time": "2026-11-18T17:15:46",
+      "duration_seconds": 2,
+      "idle_seconds": 0,
+      "active_seconds": 2,
+      "is_switch": false,
+      "event_id": 9
+    }
+  ],
+  "summary": {
+    "focus_score": 61.1,
+    "rating": "Good",
+    "requires_recommendations": true,
+    "metrics": {
+      "total_session_seconds": 72,
+      "total_active_seconds": 72,
+      "total_idle_seconds": 0,
+      "idle_percentage": 0.0,
+      "total_switches": 8,
+      "switches_per_hour": 400.0,
+      "avg_dwell_seconds": 8.0,
+      "deep_focus_blocks": 0,
+      "longest_focus_streak_seconds": 6,
+      "distraction_percentage": 0.0,
+      "category_breakdown_seconds": {
+        "Development": 13,
+        "Other": 59
+      }
+    },
+    "penalties": {
+      "category_penalty": -0.0,
+      "switch_penalty": -20.0,
+      "idle_penalty": -0.0,
+      "dwell_penalty": -18.9,
+      "flow_bonus": 0.0
+    },
+    "distraction_diagnostics": {
+      "top_distraction_sources_seconds": {},
+      "frequent_switch_windows": {
+        "Explorer - Task Switching": 3,
+        "Code - Welcome - focus_combine - Visual St": 2,
+        "Notepad - what did we discuss yesterdaay.txt ": 1
+      },
+      "interrupted_focus_attempts": []
+    }
+  },
+  "ai_insights": {
+    "where_distracted": "Minimal non-work distraction detected. Active time was largely preserved across core tasks.",
+    "why_switching_happened": "High switching friction detected (400.0 switches/hr across 8 transitions). Rapid transitions observed around: Explorer - Task Switching, Code - Welcome - focus_combine - Visual St.",
+    "focus_block_diagnosis": "Average task dwell was 8s per switch. Pre-schedule 25-minute Pomodoro intervals to build flow streaks.",
+    "actionable_recommendations": [
+      "Consolidate research tabs into Chrome Tab Groups and minimize secondary browser windows.",
+      "Initiate dedicated 25-minute Pomodoro sprints using 'python main.py --pomodoro 25' to protect focus streaks.",
+      "Keep a single foreground IDE or document open and mute non-critical instant messaging notifications."
+    ]
+  }
+}

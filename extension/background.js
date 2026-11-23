@@ -18,6 +18,10 @@ let siteUsage = {}; // domain -> { name, domain, totalSec, visitCount, lastActiv
 let timeline = [];  // Chronological activity records
 let todayDateStr = getTodayDateStr();
 
+// Authoritative focus score from unified attention engine
+let latestFocusScore = 100;
+let latestClassification = "Excellent";
+
 // Track last known URL per tab to avoid counting spurious onUpdated events
 // (title/favicon/status changes that aren't real navigations)
 const lastTabUrls = {};
@@ -620,7 +624,10 @@ setInterval(() => {
         idleProgressSeconds: idleProgressSeconds,
         idleTimeSeconds: idleTimeSeconds,
         totalIdleSec: totalIdleSec,
-        lastActiveTime: lastActiveTime
+        lastActiveTime: lastActiveTime,
+        live_focus_score: latestFocusScore,
+        focus_score: latestFocusScore,
+        live_rating: latestClassification
     }).catch(() => {});
 
     if (syncCounter % 3 === 0) {
@@ -678,11 +685,21 @@ async function autoPushTelemetry() {
         previousWebsite: previousWebsite
     };
     try {
-        await fetch("http://127.0.0.1:5500/api/sync", {
+        const res = await fetch("http://127.0.0.1:5500/api/sync", {
             method: "POST",
             headers: { "Content-Type": "application/json" },
             body: JSON.stringify(payload)
         });
+        const data = await res.json();
+        if (data && data.result && data.result.focus_score !== undefined) {
+            latestFocusScore = data.result.focus_score;
+            latestClassification = data.result.classification || "Excellent";
+            chrome.storage.local.set({
+                live_focus_score: latestFocusScore,
+                focus_score: latestFocusScore,
+                live_rating: latestClassification
+            });
+        }
     } catch (e) {
         // Silently ignore if server is not yet running
     }
@@ -712,6 +729,15 @@ self.sync = async function() {
         console.log("[SYNC SUCCESS] RECEIVED REAL BROWSING HISTORY FROM CHROME");
         console.log("========================================================================");
         if (data && data.result) {
+            if (data.result.focus_score !== undefined) {
+                latestFocusScore = data.result.focus_score;
+                latestClassification = data.result.classification || "Excellent";
+                chrome.storage.local.set({
+                    live_focus_score: latestFocusScore,
+                    focus_score: latestFocusScore,
+                    live_rating: latestClassification
+                });
+            }
             console.log(`Focus Score:         ${data.result.focus_score} / 100`);
             console.log(`Classification:      ${data.result.classification}`);
             console.log(`Deduction Breakdown: ${JSON.stringify(data.result.deduction_breakdown)}`);

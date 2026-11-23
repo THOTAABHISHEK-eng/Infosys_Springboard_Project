@@ -1,0 +1,248 @@
+{
+  "session_id": "session_2026-11-18_14-16-51",
+  "start_time": "2026-11-18T14:16:51",
+  "end_time": "2026-11-18T14:19:19",
+  "total_session_seconds": 149,
+  "total_active_seconds": 149,
+  "total_idle_seconds": 0,
+  "status": "completed",
+  "events": [
+    {
+      "app_name": "Antigravity IDE.exe",
+      "window_title": "infosys_springboard - Antigravity IDE - popup.js",
+      "category": "Other",
+      "start_time": "2026-11-18T14:16:51",
+      "end_time": "2026-11-18T14:16:53",
+      "duration_seconds": 2,
+      "idle_seconds": 0,
+      "active_seconds": 2,
+      "is_switch": true,
+      "event_id": 1
+    },
+    {
+      "app_name": "explorer.exe",
+      "window_title": "Task Switching",
+      "category": "Other",
+      "start_time": "2026-11-18T14:16:53",
+      "end_time": "2026-11-18T14:16:53",
+      "duration_seconds": 1,
+      "idle_seconds": 0,
+      "active_seconds": 1,
+      "is_switch": true,
+      "event_id": 2
+    },
+    {
+      "app_name": "brave.exe",
+      "window_title": "#anime #animation #animeedit #animatry #animals - YouTube - Brave",
+      "category": "Entertainment",
+      "start_time": "2026-11-18T14:16:53",
+      "end_time": "2026-11-18T14:16:58",
+      "duration_seconds": 5,
+      "idle_seconds": 0,
+      "active_seconds": 5,
+      "is_switch": true,
+      "event_id": 3
+    },
+    {
+      "app_name": "Antigravity IDE.exe",
+      "window_title": "infosys_springboard - Antigravity IDE - popup.js",
+      "category": "Other",
+      "start_time": "2026-11-18T14:16:58",
+      "end_time": "2026-11-18T14:17:08",
+      "duration_seconds": 9,
+      "idle_seconds": 0,
+      "active_seconds": 9,
+      "is_switch": true,
+      "event_id": 4
+    },
+    {
+      "app_name": "explorer.exe",
+      "window_title": "Task Switching",
+      "category": "Other",
+      "start_time": "2026-11-18T14:17:08",
+      "end_time": "2026-11-18T14:17:09",
+      "duration_seconds": 1,
+      "idle_seconds": 0,
+      "active_seconds": 1,
+      "is_switch": true,
+      "event_id": 5
+    },
+    {
+      "app_name": "brave.exe",
+      "window_title": "#anime #animation #animeedit #animatry #animals - YouTube - Brave",
+      "category": "Entertainment",
+      "start_time": "2026-11-18T14:17:09",
+      "end_time": "2026-11-18T14:17:11",
+      "duration_seconds": 2,
+      "idle_seconds": 0,
+      "active_seconds": 2,
+      "is_switch": true,
+      "event_id": 6
+    },
+    {
+      "app_name": "brave.exe",
+      "window_title": "Long would you survive against Raditz ? - YouTube - Brave",
+      "category": "Entertainment",
+      "start_time": "2026-11-18T14:17:11",
+      "end_time": "2026-11-18T14:17:14",
+      "duration_seconds": 3,
+      "idle_seconds": 0,
+      "active_seconds": 3,
+      "is_switch": true,
+      "event_id": 7
+    },
+    {
+      "app_name": "brave.exe",
+      "window_title": "The teacher thinks Chris's family needs help#edit #shorts - YouTube - Brave",
+      "category": "Entertainment",
+      "start_time": "2026-11-18T14:17:14",
+      "end_time": "2026-11-18T14:17:17",
+      "duration_seconds": 3,
+      "idle_seconds": 0,
+      "active_seconds": 3,
+      "is_switch": true,
+      "event_id": 8
+    },
+    {
+      "app_name": "brave.exe",
+      "window_title": "The Shredder You Own Is Worthless - YouTube - Brave",
+      "category": "Entertainment",
+      "start_time": "2026-11-18T14:17:17",
+      "end_time": "2026-11-18T14:17:34",
+      "duration_seconds": 18,
+      "idle_seconds": 0,
+      "active_seconds": 18,
+      "is_switch": true,
+      "event_id": 9
+    },
+    {
+      "app_name": "ShellExperienceHost.exe",
+      "window_title": "New notification",
+      "category": "Other",
+      "start_time": "2026-11-18T14:17:34",
+      "end_time": "2026-11-18T14:17:35",
+      "duration_seconds": 1,
+      "idle_seconds": 0,
+      "active_seconds": 1,
+      "is_switch": true,
+      "event_id": 10
+    },
+    {
+      "app_name": "brave.exe",
+      "window_title": "The Shredder You Own Is Worthless - YouTube - Brave",
+      "category": "Entertainment",
+      "start_time": "2026-11-18T14:17:35",
+      "end_time": "2026-11-18T14:18:53",
+      "duration_seconds": 78,
+      "idle_seconds": 0,
+      "active_seconds": 78,
+      "is_switch": true,
+      "event_id": 11
+    },
+    {
+      "app_name": "Antigravity IDE.exe",
+      "window_title": "infosys_springboard - Antigravity IDE - popup.js",
+      "category": "Other",
+      "start_time": "2026-11-18T14:18:53",
+      "end_time": "2026-11-18T14:18:56",
+      "duration_seconds": 3,
+      "idle_seconds": 0,
+      "active_seconds": 3,
+      "is_switch": true,
+      "event_id": 12
+    },
+    {
+      "app_name": "explorer.exe",
+      "window_title": "Task Switching",
+      "category": "Other",
+      "start_time": "2026-11-18T14:18:56",
+      "end_time": "2026-11-18T14:18:57",
+      "duration_seconds": 1,
+      "idle_seconds": 0,
+      "active_seconds": 1,
+      "is_switch": true,
+      "event_id": 13
+    },
+    {
+      "app_name": "brave.exe",
+      "window_title": "The Shredder You Own Is Worthless - YouTube - Brave",
+      "category": "Entertainment",
+      "start_time": "2026-11-18T14:18:57",
+      "end_time": "2026-11-18T14:19:01",
+      "duration_seconds": 4,
+      "idle_seconds": 0,
+      "active_seconds": 4,
+      "is_switch": true,
+      "event_id": 14
+    },
+    {
+      "app_name": "brave.exe",
+      "window_title": "Springboard-Internship-2026/AI-Powered-Digital-Attention-Management-System-for-Distraction-Detection-and-Focus-Enhance-NOV-2026 at akhileshjoshi_milestone1 - Brave",
+      "category": "Other",
+      "start_time": "2026-11-18T14:19:01",
+      "end_time": "2026-11-18T14:19:04",
+      "duration_seconds": 3,
+      "idle_seconds": 0,
+      "active_seconds": 3,
+      "is_switch": true,
+      "event_id": 15
+    },
+    {
+      "app_name": "Antigravity IDE.exe",
+      "window_title": "infosys_springboard - Antigravity IDE - popup.js",
+      "category": "Other",
+      "start_time": "2026-11-18T14:19:04",
+      "end_time": "2026-11-18T14:19:19",
+      "duration_seconds": 15,
+      "idle_seconds": 0,
+      "active_seconds": 15,
+      "is_switch": false,
+      "event_id": 16
+    }
+  ],
+  "summary": {
+    "focus_score": 43.87,
+    "rating": "Average",
+    "requires_recommendations": true,
+    "metrics": {
+      "total_session_seconds": 149,
+      "total_active_seconds": 149,
+      "total_idle_seconds": 0,
+      "idle_percentage": 0.0,
+      "total_switches": 15,
+      "switches_per_minute": 6.04,
+      "deep_focus_blocks": 0,
+      "category_breakdown_seconds": {
+        "Other": 36,
+        "Entertainment": 113
+      }
+    },
+    "penalties": {
+      "category_penalty": -16.13,
+      "switch_penalty": -20.0,
+      "idle_penalty": -0.0,
+      "zero_focus_block_penalty": -20.0
+    },
+    "distraction_diagnostics": {
+      "top_distraction_sources_seconds": {
+        "brave.exe (The Shredder You Own Is Worthless - YouTube -)": 100,
+        "brave.exe (#anime #animation #animeedit #animatry #anima)": 7,
+        "brave.exe (Long would you survive against Raditz ? - You)": 3
+      },
+      "frequent_switch_windows": {
+        "Antigravity IDE.exe - infosys_springboard - Antigravity I": 3,
+        "explorer.exe - Task Switching": 3,
+        "brave.exe - #anime #animation #animeedit #anima": 2
+      },
+      "interrupted_focus_attempts": []
+    }
+  },
+  "ai_insights": {
+    "where_distracted": "GEMINI_API_KEY not configured.",
+    "why_switching_happened": "Offline telemetry recorded.",
+    "focus_block_diagnosis": "Configure GEMINI_API_KEY in .env to enable AI diagnosis.",
+    "actionable_recommendations": [
+      "Add GEMINI_API_KEY to .env to enable AI focus coaching."
+    ]
+  }
+}

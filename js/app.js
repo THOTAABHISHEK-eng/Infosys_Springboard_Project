@@ -208,7 +208,7 @@ document.addEventListener("DOMContentLoaded", () => {
         chipsGrid.innerHTML = chipsHtml;
 
         // Click-to-filter: clicking a chip filters the usage table by that category
-        chipsGrid.addEventListener("click", function(e) {
+        chipsGrid.addEventListener("click", function (e) {
             const chip = e.target.closest(".cat-chip");
             if (!chip) return;
             const cat = chip.dataset.cat;
@@ -413,13 +413,18 @@ document.addEventListener("DOMContentLoaded", () => {
 
         const rawDeductions = tabDeduction + categoryDeduction + idleDeduction + focusSessionDeduction;
         const totalDeductions = Math.max(0, rawDeductions - flowBonus);
-        const score = Math.max(10, Math.min(100, 100 - totalDeductions));
+        let score = Math.max(10, Math.min(100, 100 - totalDeductions));
 
         let classification = "Fair";
-        if (score >= 85) classification = "Excellent";
-        else if (score >= 70) classification = "Good";
-        else if (score >= 50) classification = "Fair";
-        else classification = "Needs Work";
+        if (state && (state.live_focus_score !== undefined || state.focus_score !== undefined)) {
+            score = Math.round(state.live_focus_score !== undefined ? state.live_focus_score : state.focus_score);
+            classification = state.live_rating || focusGrade(score).label;
+        } else {
+            if (score >= 85) classification = "Excellent";
+            else if (score >= 70) classification = "Good";
+            else if (score >= 50) classification = "Fair";
+            else classification = "Needs Work";
+        }
 
         const totalItems = apps.length || 1;
         const sessionType = (totalItems > 10 || switchVelocity > 25) ? `Multi-Task Session (${totalItems} items)` : `Focused Session (${totalItems} items)`;
@@ -484,11 +489,21 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
     function computeFocusScore(state) {
+        if (!state) return 100;
+        if (state.live_focus_score !== undefined) return Math.round(state.live_focus_score);
+        if (state.focus_score !== undefined) return Math.round(state.focus_score);
         return computeFocusBreakdown(state).score;
     }
 
     function focusGrade(score) {
-        if (score > 80) return { label: "Excellent", color: "#10b981" };
+        if (typeof latestState !== "undefined" && latestState && latestState.live_rating) {
+            const lr = latestState.live_rating;
+            if (lr === "Excellent") return { label: "Excellent", color: "#10b981" };
+            if (lr === "Good") return { label: "Good", color: "#3b82f6" };
+            if (lr === "Fair" || lr === "Average") return { label: lr, color: "#f59e0b" };
+            if (lr === "Poor" || lr === "Needs Work") return { label: lr, color: "#ef4444" };
+        }
+        if (score >= 80) return { label: "Excellent", color: "#10b981" };
         if (score >= 60) return { label: "Good", color: "#3b82f6" };
         if (score >= 40) return { label: "Fair", color: "#f59e0b" };
         return { label: "Needs Work", color: "#ef4444" };
@@ -546,7 +561,7 @@ document.addEventListener("DOMContentLoaded", () => {
     function setApiKey(provider, key) {
         const keys = getApiKeys();
         keys[provider] = key;
-        try { localStorage.setItem(API_KEY_STORAGE_KEY, JSON.stringify(keys)); } catch {}
+        try { localStorage.setItem(API_KEY_STORAGE_KEY, JSON.stringify(keys)); } catch { }
     }
 
     async function callGemini(apiKey, prompt) {
@@ -633,7 +648,7 @@ document.addEventListener("DOMContentLoaded", () => {
         });
         const totalSec2 = targetState.summary ? (targetState.summary.totalActiveSeconds || 1) : 1;
         const topSink = apps[0];
-        const prodSec = apps.filter(a => PRODUCTIVE_CATEGORIES.includes(displayCategory(a.category, a.name).label)).reduce((s,a)=>s+(a.totalSeconds||0),0);
+        const prodSec = apps.filter(a => PRODUCTIVE_CATEGORIES.includes(displayCategory(a.category, a.name).label)).reduce((s, a) => s + (a.totalSeconds || 0), 0);
         const rawProdPct2 = (prodSec / Math.max(1, totalSec2)) * 100;
         const prodPct2Display = (rawProdPct2 > 0 && rawProdPct2 < 1) ? rawProdPct2.toFixed(1) + "%" : Math.round(rawProdPct2) + "%";
         const switchCount = (targetState.summary || {}).totalSwitches || 0;
@@ -899,9 +914,10 @@ document.addEventListener("DOMContentLoaded", () => {
         sumAppsCount.textContent = summary.distinctAppsCount || apps.length || 0;
         sumSwitches.textContent = summary.totalSwitches || 0;
 
-        // Focus Score tile (require 60s of data before showing a real score)
+        // Focus Score tile (require 60s of data before showing a real score unless live backend score is present)
         const totalActiveSec = summary.totalActiveSeconds || 0;
-        const isCalibrating = totalActiveSec < 60 && !isHistoricalView;
+        const hasLiveScore = state && (state.live_focus_score !== undefined || state.focus_score !== undefined);
+        const isCalibrating = totalActiveSec < 60 && !isHistoricalView && !hasLiveScore;
         const focusScore = computeFocusScore(state);
         const fGrade = focusGrade(focusScore);
         const focusScoreVal = document.getElementById("focus-score-val");
@@ -1093,7 +1109,7 @@ document.addEventListener("DOMContentLoaded", () => {
                                 <span class="app-name-text">${escapeHtml(app.name)}${browserNote}</span>
                             </div>
                         </td>
-                        <td><span class="category-tag" style="color:${displayCategory(app.category,app.name).color};border-color:${displayCategory(app.category,app.name).color}40;background:${displayCategory(app.category,app.name).color}12;">${escapeHtml(displayCategory(app.category,app.name).label)}</span></td>
+                        <td><span class="category-tag" style="color:${displayCategory(app.category, app.name).color};border-color:${displayCategory(app.category, app.name).color}40;background:${displayCategory(app.category, app.name).color}12;">${escapeHtml(displayCategory(app.category, app.name).label)}</span></td>
                         <td class="cell-time">${formatDurationHuman(app.totalSeconds)}</td>
                         <td class="cell-switches">${app.switchCount || 1}</td>
                         <td class="cell-share">
@@ -1251,7 +1267,7 @@ document.addEventListener("DOMContentLoaded", () => {
                         return;
                     }
                 }
-            } catch (e) {}
+            } catch (e) { }
 
             // 3. Direct runtime messaging via externally_connectable
             if (typeof chrome !== "undefined" && chrome.runtime && chrome.runtime.sendMessage) {
@@ -1264,7 +1280,7 @@ document.addEventListener("DOMContentLoaded", () => {
                         callback(null);
                     });
                     return;
-                } catch (e) {}
+                } catch (e) { }
             }
 
             callback(null);
@@ -1277,7 +1293,7 @@ document.addEventListener("DOMContentLoaded", () => {
             const extRes = ev.data.payload;
             try {
                 localStorage.setItem("ACTIVITYWATCH_EXTENSION_STATE", JSON.stringify(extRes));
-            } catch (e) {}
+            } catch (e) { }
             if (!isHistoricalView) {
                 if (isDaemonConnected && latestDaemonData && latestDaemonData.summary && latestDaemonData.summary.totalActiveSeconds > 0) {
                     const merged = mergeDaemonAndExtension(latestDaemonData, extRes);
@@ -1401,11 +1417,11 @@ document.addEventListener("DOMContentLoaded", () => {
 
             // Only drop bare browser process wrappers without site context
             const isGenericBrowserWrapper = nameLower === "brave" ||
-                                            nameLower === "brave browser" ||
-                                            nameLower === "chrome" ||
-                                            nameLower === "google chrome" ||
-                                            nameLower === "msedge" ||
-                                            nameLower === "microsoft edge";
+                nameLower === "brave browser" ||
+                nameLower === "chrome" ||
+                nameLower === "google chrome" ||
+                nameLower === "msedge" ||
+                nameLower === "microsoft edge";
 
             // Preserve all Brave Browser and other browser sites if extension is not tracking them
             if (!isTrackedByExtension && !isGenericBrowserWrapper) {
@@ -1690,7 +1706,7 @@ document.addEventListener("DOMContentLoaded", () => {
         if (!historyDatePicker) return;
         const currentVal = historyDatePicker.value;
         const dates = Object.keys(allHistory).sort().reverse();
-        
+
         let html = `
             <option value="today">Today (Live)</option>
             <option value="yesterday">Yesterday</option>
@@ -1937,7 +1953,7 @@ document.addEventListener("DOMContentLoaded", () => {
         });
     }
 
-        // 1-Second Refresh Poll Loop and 5-Second History Sync
+    // 1-Second Refresh Poll Loop and 5-Second History Sync
     setInterval(pollDaemonState, 1000);
     setInterval(fetchHistory, 5000);
     pollDaemonState();
@@ -2236,7 +2252,7 @@ document.addEventListener("DOMContentLoaded", () => {
         btnRemoveGemini.addEventListener("click", () => {
             const keys = getApiKeys();
             delete keys.gemini;
-            try { localStorage.setItem(API_KEY_STORAGE_KEY, JSON.stringify(keys)); } catch {}
+            try { localStorage.setItem(API_KEY_STORAGE_KEY, JSON.stringify(keys)); } catch { }
             updateApiKeyModalUi();
         });
     }
@@ -2256,7 +2272,7 @@ document.addEventListener("DOMContentLoaded", () => {
         btnRemoveGroq.addEventListener("click", () => {
             const keys = getApiKeys();
             delete keys.groq;
-            try { localStorage.setItem(API_KEY_STORAGE_KEY, JSON.stringify(keys)); } catch {}
+            try { localStorage.setItem(API_KEY_STORAGE_KEY, JSON.stringify(keys)); } catch { }
             updateApiKeyModalUi();
         });
     }
