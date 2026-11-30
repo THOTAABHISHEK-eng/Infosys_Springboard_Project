@@ -803,7 +803,16 @@ document.addEventListener("DOMContentLoaded", () => {
         }
 
         const cur = state.current;
-        const prev = state.previous;
+        let prev = state.previous;
+        if (cur && prev && cur.appName === prev.appName && Array.isArray(state.timeline)) {
+            for (let i = state.timeline.length - 1; i >= 0; i--) {
+                const item = state.timeline[i];
+                if (item && item.appName && item.appName !== cur.appName) {
+                    prev = item;
+                    break;
+                }
+            }
+        }
         const summary = state.summary || {};
         const apps = state.appUsage || [];
         const timeline = state.timeline || [];
@@ -891,8 +900,8 @@ document.addEventListener("DOMContentLoaded", () => {
             prevAppCategory.style.borderColor = prevCat.color + "40";
             prevAppCategory.style.backgroundColor = prevCat.color + "12";
             prevWindowTitle.textContent = prev.title || prev.appName;
-            prevDuration.textContent = prev.activeDurationFormatted || formatDurationHuman(prev.activeDurationSec);
-            prevLastTime.textContent = prev.lastActiveTime || "Waiting";
+            prevDuration.textContent = prev.durationFormatted || prev.activeDurationFormatted || formatDurationHuman(prev.durationSeconds || prev.activeDurationSec || 0);
+            prevLastTime.textContent = prev.lastActiveTime || prev.time || "Waiting";
         } else {
             if (isHistoricalView) {
                 prevAppName.textContent = "Historical Day";
@@ -1523,6 +1532,28 @@ document.addEventListener("DOMContentLoaded", () => {
                 _sortKey: timeStrToSortKey(t.Time || t.time)
             }))
         ].sort((a, b) => a._sortKey - b._sortKey).slice(-60);
+
+        if (current && previous && current.appName === previous.appName) {
+            if (daemonData.previous && daemonData.previous.appName && daemonData.previous.appName !== current.appName) {
+                previous = daemonData.previous;
+            } else if (Array.isArray(combinedTimeline)) {
+                for (let i = combinedTimeline.length - 1; i >= 0; i--) {
+                    const item = combinedTimeline[i];
+                    if (item && item.appName && item.appName !== current.appName) {
+                        previous = {
+                            appName: item.appName,
+                            category: item.category || displayCategory("Web Browser", item.appName).label,
+                            title: item.title || item.appName,
+                            activeDurationSec: item.durationSec || 0,
+                            activeDurationFormatted: item.durationFormatted || formatDurationHuman(item.durationSec || 0),
+                            lastActiveTime: item.time || "Recent",
+                            isBrowser: item.isBrowser !== false
+                        };
+                        break;
+                    }
+                }
+            }
+        }
 
         return {
             current: current,
@@ -2317,11 +2348,780 @@ document.addEventListener("DOMContentLoaded", () => {
     setInterval(renderFocusPanel, 3000);
     renderFocusPanel();
 
+    // =========================================================================
+    // Real-Time Machine Learning & Clustering Analysis
+    // =========================================================================
+    function computeLocalMLAnalysis(state) {
+        const apps = (state && state.appUsage) ? (Array.isArray(state.appUsage) ? state.appUsage : Object.values(state.appUsage)) : [];
+        const summary = (state && state.summary) || {};
+        const totalDuration = Math.max(1, summary.totalActiveSeconds || apps.reduce((acc, a) => acc + (a.totalSeconds || 0), 0));
+        const totalSwitches = summary.totalSwitches || apps.reduce((acc, a) => acc + (a.switchCount || 1), 0);
+        const switchVelocity = totalDuration > 0 ? (totalSwitches / (totalDuration / 60)) : 0;
+
+        let prodSec = 0;
+        let distractSec = 0;
+        const catUsage = {};
+        const DISTRACTION_CATS = ["Entertainment", "Social Media", "Shopping", "Games"];
+        const PRODUCTIVE_CATS = ["Development", "Education", "Productivity", "Office", "Design", "Research"];
+
+        apps.forEach(a => {
+            const cat = displayCategory(a.category, a.name).label;
+            const s = a.totalSeconds || 0;
+            catUsage[cat] = (catUsage[cat] || 0) + s;
+            if (DISTRACTION_CATS.includes(cat)) {
+                distractSec += s;
+            } else if (PRODUCTIVE_CATS.includes(cat)) {
+                prodSec += s;
+            } else {
+                prodSec += s * 0.7;
+            }
+        });
+
+        const productiveRatio = Math.min(1, Math.max(0, prodSec / totalDuration));
+        const distractionRatio = Math.min(1, Math.max(0, distractSec / totalDuration));
+        const avgDwellSec = totalSwitches > 0 ? (totalDuration / totalSwitches) : totalDuration;
+        const distractionSwitches = apps.filter(a => DISTRACTION_CATS.includes(displayCategory(a.category, a.name).label))
+            .reduce((acc, a) => acc + (a.switchCount || 1), 0);
+        const interruptionRate = totalDuration > 0 ? (distractionSwitches / (totalDuration / 3600)) : 0;
+
+        let entropy = 0;
+        Object.values(catUsage).forEach(s => {
+            if (s > 0) {
+                const p = s / totalDuration;
+                entropy -= p * Math.log2(p);
+            }
+        });
+
+        const clusters = [
+            {
+                id: "FLOW",
+                label: "Deep Focus Flow",
+                description: "Sustained single-task concentration with high dwell times and minimal tab hopping.",
+                color: "#10b981",
+                centroid: [1.2, 0.92, 0.05, 0.15, 180.0, 0.0]
+            },
+            {
+                id: "RESEARCH",
+                label: "Explorative Research",
+                description: "Active information gathering across documentation and research resources with purposeful navigation.",
+                color: "#06b6d4",
+                centroid: [4.5, 0.82, 0.10, 0.45, 65.0, 0.3]
+            },
+            {
+                id: "FRAGMENTED",
+                label: "Fragmented / Distracted State",
+                description: "Frequent rapid tab switching, brief dwell times, and intermittent social media or entertainment interruptions.",
+                color: "#ef4444",
+                centroid: [7.8, 0.35, 0.52, 0.85, 22.0, 1.8]
+            },
+            {
+                id: "CASUAL",
+                label: "Casual Browsing",
+                description: "Low-intensity browsing across mixed communication, news, or general websites without high work pressure.",
+                color: "#8b5cf6",
+                centroid: [3.0, 0.45, 0.30, 0.40, 50.0, 0.4]
+            }
+        ];
+
+        const weights = [1.0 / 10.0, 1.0, 1.0, 1.0, 1.0 / 180.0, 1.0 / 2.0];
+        const userVec = [switchVelocity, productiveRatio, distractionRatio, entropy, avgDwellSec, interruptionRate];
+        const normUser = userVec.map((v, i) => v * weights[i]);
+
+        let bestCluster = clusters[0];
+        let minDistance = Infinity;
+
+        clusters.forEach(c => {
+            const normC = c.centroid.map((v, i) => v * weights[i]);
+            let sumSq = 0;
+            for (let i = 0; i < normUser.length; i++) {
+                const diff = normUser[i] - normC[i];
+                sumSq += diff * diff;
+            }
+            const dist = Math.sqrt(sumSq);
+            if (dist < minDistance) {
+                minDistance = dist;
+                bestCluster = c;
+            }
+        });
+
+        let distractionRisk = "LOW";
+        if (distractionRatio > 0.35 || switchVelocity > 6.0) {
+            distractionRisk = "HIGH";
+        } else if (distractionRatio > 0.15 || switchVelocity > 3.0) {
+            distractionRisk = "MEDIUM";
+        }
+
+        const hours = totalDuration / 3600;
+        const fatigueIndex = Math.min(100, Math.round(hours * 18 + (switchVelocity > 4 ? 20 : 0)));
+
+        let score = 100;
+        score -= Math.min(25, Math.round(switchVelocity * 3));
+        score -= Math.min(45, Math.round(distractionRatio * 50));
+        score = Math.max(10, Math.min(100, score));
+
+        const recs = [];
+        if (bestCluster.id === "FLOW") {
+            recs.push("Superb single-task engagement: maintain this rhythm using 25-minute Pomodoro intervals.");
+            recs.push("Keep notifications silenced to prevent disruptive external context switches.");
+        } else if (bestCluster.id === "RESEARCH") {
+            recs.push("Organize related research tabs into named browser groups to reduce visual clutter.");
+            recs.push("Synthesize findings periodically in markdown notes to prevent information overload.");
+        } else if (bestCluster.id === "FRAGMENTED") {
+            recs.push("High context-switching velocity detected: close unused background tabs.");
+            recs.push("Commit to a single window for at least 15 minutes to rebuild attentional depth.");
+        } else {
+            recs.push("Take a brief 5-minute physical walk to reset cognitive fatigue.");
+            recs.push("Re-establish your core project priority before resuming browser activity.");
+        }
+
+        return {
+            status: "ok",
+            method: "client-kmeans-evaluator",
+            attention_score: score,
+            classification: score >= 80 ? "Excellent" : (score >= 60 ? "Good" : (score >= 40 ? "Fair" : "Needs Work")),
+            distraction_risk: distractionRisk,
+            fatigue_index: fatigueIndex,
+            cluster: {
+                id: bestCluster.id,
+                label: bestCluster.label,
+                description: bestCluster.description,
+                color: bestCluster.color
+            },
+            session_type: bestCluster.id === "FLOW" ? "Focused Session (Deep Flow)" : (bestCluster.id === "RESEARCH" ? "Active Research Session" : "Dispersed Navigation"),
+            metrics: {
+                switch_velocity: parseFloat(switchVelocity.toFixed(2)),
+                productive_ratio: parseFloat(productiveRatio.toFixed(2)),
+                distraction_ratio: parseFloat(distractionRatio.toFixed(2)),
+                category_entropy: parseFloat(entropy.toFixed(2)),
+                avg_dwell_sec: parseFloat(avgDwellSec.toFixed(1)),
+                interruption_rate: parseFloat(interruptionRate.toFixed(2)),
+                total_duration_sec: totalDuration,
+                total_records: apps.length
+            },
+            recommendations: recs
+        };
+    }
+
+    function renderMLResults(data) {
+        if (!data) return;
+        const wrap = document.getElementById("ml-results-wrap");
+        if (wrap) wrap.style.display = "flex";
+
+        const lbl = document.getElementById("ml-cluster-label");
+        const dot = document.getElementById("ml-cluster-dot");
+        const badge = document.getElementById("ml-cluster-badge");
+        const desc = document.getElementById("ml-cluster-desc");
+        const risk = document.getElementById("ml-risk-val");
+        const fatigue = document.getElementById("ml-fatigue-val");
+        const status = document.getElementById("ml-analysis-status");
+
+        const activeCentroidTag = document.getElementById("ml-active-centroid-tag");
+        const resScore = document.getElementById("ml-res-score");
+        const sessionType = document.getElementById("ml-session-type");
+        const engineModel = document.getElementById("ml-engine-model");
+
+        const featVel = document.getElementById("ml-feat-vel");
+        const featProd = document.getElementById("ml-feat-prod");
+        const featDistract = document.getElementById("ml-feat-distract");
+        const featDwell = document.getElementById("ml-feat-dwell");
+        const featInterr = document.getElementById("ml-feat-interr");
+        const featEntropy = document.getElementById("ml-feat-entropy");
+        const recsList = document.getElementById("ml-recs-list");
+        const jsonOutput = document.getElementById("ml-json-output");
+
+        if (data.cluster) {
+            if (lbl) lbl.textContent = data.cluster.label;
+            if (desc) desc.textContent = data.cluster.description;
+            if (dot) dot.style.backgroundColor = data.cluster.color || "#10b981";
+            if (badge) {
+                badge.style.color = data.cluster.color || "#10b981";
+                badge.style.borderColor = (data.cluster.color || "#10b981") + "50";
+                badge.style.backgroundColor = (data.cluster.color || "#10b981") + "15";
+            }
+            if (activeCentroidTag) {
+                activeCentroidTag.textContent = `Centroid: ${data.cluster.id}`;
+                activeCentroidTag.style.color = data.cluster.color || "#10b981";
+                activeCentroidTag.style.borderColor = (data.cluster.color || "#10b981") + "50";
+            }
+        }
+
+        if (risk) {
+            const rVal = data.distraction_risk || "LOW";
+            risk.textContent = rVal;
+            risk.style.color = rVal === "HIGH" ? "#ef4444" : (rVal === "MEDIUM" ? "#f59e0b" : "#10b981");
+        }
+
+        if (fatigue) {
+            const fVal = data.fatigue_index !== undefined ? data.fatigue_index : 0;
+            fatigue.textContent = `${fVal}%`;
+            fatigue.style.color = fVal > 60 ? "#ef4444" : (fVal > 30 ? "#f59e0b" : "#60a5fa");
+        }
+
+        if (resScore) {
+            resScore.textContent = `${data.attention_score || 100}/100 (${data.classification || 'Good'})`;
+        }
+
+        if (sessionType) {
+            sessionType.textContent = data.session_type || "Active Session";
+        }
+
+        if (engineModel) {
+            engineModel.textContent = data.method === "client-kmeans-evaluator" 
+                ? "In-Browser K-Means Evaluator (Instant)" 
+                : "Scikit-Learn K-Means (Port 5500/8000)";
+        }
+
+        if (data.metrics) {
+            const m = data.metrics;
+            if (featVel) featVel.innerHTML = `${(m.switch_velocity || 0).toFixed(2)} <span style="font-size:0.62rem;font-weight:400;color:var(--text-muted);">sw/min</span>`;
+            if (featProd) featProd.textContent = `${Math.round((m.productive_ratio || 0) * 100)}%`;
+            if (featDistract) featDistract.textContent = `${Math.round((m.distraction_ratio || 0) * 100)}%`;
+            if (featDwell) featDwell.textContent = `${(m.avg_dwell_sec || 0).toFixed(1)}s`;
+            if (featInterr) featInterr.innerHTML = `${(m.interruption_rate || 0).toFixed(2)} <span style="font-size:0.62rem;font-weight:400;color:var(--text-muted);">int/hr</span>`;
+            if (featEntropy) featEntropy.textContent = `${(m.category_entropy || 0).toFixed(2)}`;
+        }
+
+        if (recsList && Array.isArray(data.recommendations)) {
+            recsList.innerHTML = data.recommendations.map(r => `<li>${r}</li>`).join("");
+        }
+
+        if (jsonOutput) {
+            jsonOutput.textContent = JSON.stringify(data, null, 2);
+        }
+
+        if (status) {
+            status.textContent = `Centroid: ${data.cluster ? data.cluster.id : 'FLOW'} | Attention: ${data.attention_score || 100}/100`;
+        }
+
+        if (wrap) {
+            wrap.scrollIntoView({ behavior: "smooth", block: "nearest" });
+        }
+    }
+
+    async function fetchMLAnalysis() {
+        try {
+            const res = await fetch("/api/ml/analyze");
+            if (!res.ok) throw new Error("HTTP " + res.status);
+            const data = await res.json();
+            if (data && data.cluster) {
+                renderMLResults(data);
+                return;
+            }
+            throw new Error("Invalid ML payload");
+        } catch {
+            // Instant calculation fallback from latest state
+            const stateToUse = currentActiveViewState || latestState || {};
+            const fallbackData = computeLocalMLAnalysis(stateToUse);
+            renderMLResults(fallbackData);
+        }
+    }
+
+    const btnRunMl = document.getElementById("btn-run-ml");
+    if (btnRunMl) {
+        btnRunMl.addEventListener("click", async () => {
+            const status = document.getElementById("ml-analysis-status");
+            if (status) status.textContent = "Executing Scikit-Learn K-Means...";
+            await fetchMLAnalysis();
+        });
+    }
+
+    const btnCopyMl = document.getElementById("btn-copy-ml-json");
+    if (btnCopyMl) {
+        btnCopyMl.addEventListener("click", () => {
+            const jsonOutput = document.getElementById("ml-json-output");
+            if (jsonOutput && jsonOutput.textContent) {
+                navigator.clipboard.writeText(jsonOutput.textContent);
+                btnCopyMl.textContent = "Copied!";
+                setTimeout(() => { btnCopyMl.textContent = "Copy JSON"; }, 2000);
+            }
+        });
+    }
+
+    // Attempt WebSocket live stream connection with fallback
+    function initWebSocket() {
+        if (!window.WebSocket) return;
+        try {
+            const wsProto = location.protocol === "https:" ? "wss:" : "ws:";
+            const ws = new WebSocket(`${wsProto}//${location.host}/ws/telemetry`);
+
+            ws.onmessage = evt => {
+                try {
+                    const msg = JSON.parse(evt.data);
+                    if (msg.type === "TELEMETRY_UPDATE") {
+                        if (msg.focus_score !== undefined) {
+                            const scVal = document.getElementById("focus-score-val");
+                            if (scVal && (!latestState || latestState.live_focus_score === undefined)) {
+                                scVal.textContent = msg.focus_score;
+                            }
+                        }
+                    }
+                } catch {}
+            };
+
+            ws.onclose = () => {
+                // Reconnect after 5 seconds if connection dropped
+                setTimeout(initWebSocket, 5000);
+            };
+        } catch {}
+    }
+
+    initWebSocket();
+    initUserModule();
+    fetchMLAnalysis();
+    setInterval(fetchMLAnalysis, 15000);
+
     // Activity Stream: re-render on search input
     const tlSearchInput = document.getElementById('timeline-search');
     if (tlSearchInput) {
         tlSearchInput.addEventListener('input', () => {
             if (latestState) renderState(latestState);
         });
+    }
+
+    // =========================================================================
+    // User Module & Authentication Integration (5 Features)
+    // =========================================================================
+    const AUTH_TOKEN_KEY = "aw_auth_token";
+    let currentAuthUser = null;
+
+    function getAuthHeaders() {
+        const token = localStorage.getItem(AUTH_TOKEN_KEY);
+        const headers = { "Content-Type": "application/json" };
+        if (token) {
+            headers["Authorization"] = `Bearer ${token}`;
+        }
+        return headers;
+    }
+
+    async function authFetch(url, options = {}) {
+        try {
+            const res = await fetch(url, options);
+            if ((res.status === 404 || res.status === 502) && location.port === "5500") {
+                const backendUrl = `http://127.0.0.1:8000${url}`;
+                return await fetch(backendUrl, options);
+            }
+            return res;
+        } catch (err) {
+            if (location.port === "5500") {
+                try {
+                    const backendUrl = `http://127.0.0.1:8000${url}`;
+                    return await fetch(backendUrl, options);
+                } catch {}
+            }
+            throw err;
+        }
+    }
+
+    async function initUserModule() {
+        const btnUserProfile = document.getElementById("btn-user-profile");
+        const userModal = document.getElementById("user-modal");
+        const userCloseBtn = document.getElementById("user-modal-close-btn");
+        const userDoneBtn = document.getElementById("user-modal-done-btn");
+
+        if (!btnUserProfile || !userModal) return;
+
+        // Modal Open / Close
+        btnUserProfile.addEventListener("click", () => {
+            userModal.style.display = "flex";
+            refreshUserData();
+        });
+        if (userCloseBtn) userCloseBtn.addEventListener("click", () => { userModal.style.display = "none"; });
+        if (userDoneBtn) userDoneBtn.addEventListener("click", () => { userModal.style.display = "none"; });
+        userModal.addEventListener("click", (e) => {
+            if (e.target === userModal) userModal.style.display = "none";
+        });
+
+        // Tab Switching
+        const tabs = [
+            { btn: document.getElementById("tab-btn-auth"), content: document.getElementById("tab-content-auth") },
+            { btn: document.getElementById("tab-btn-goals"), content: document.getElementById("tab-content-goals") },
+            { btn: document.getElementById("tab-btn-rules"), content: document.getElementById("tab-content-rules") },
+            { btn: document.getElementById("tab-btn-badges"), content: document.getElementById("tab-content-badges") }
+        ];
+
+        tabs.forEach(t => {
+            if (t.btn && t.content) {
+                t.btn.addEventListener("click", () => {
+                    tabs.forEach(other => {
+                        if (other.btn) {
+                            other.btn.style.color = "var(--text-muted)";
+                            other.btn.style.borderBottomColor = "transparent";
+                        }
+                        if (other.content) other.content.style.display = "none";
+                    });
+                    t.btn.style.color = "var(--accent-blue)";
+                    t.btn.style.borderBottomColor = "var(--accent-blue)";
+                    t.content.style.display = "flex";
+
+                    if (t.btn.id === "tab-btn-goals") loadUserGoals();
+                    if (t.btn.id === "tab-btn-rules") loadUserRules();
+                    if (t.btn.id === "tab-btn-badges") loadUserBadges();
+                });
+            }
+        });
+
+        // Sign In / Register toggle
+        const btnToggleLogin = document.getElementById("btn-toggle-login");
+        const btnToggleRegister = document.getElementById("btn-toggle-register");
+        const formLogin = document.getElementById("form-login");
+        const formRegister = document.getElementById("form-register");
+
+        if (btnToggleLogin && btnToggleRegister && formLogin && formRegister) {
+            btnToggleLogin.addEventListener("click", () => {
+                btnToggleLogin.style.borderColor = "var(--accent-blue)";
+                btnToggleLogin.style.color = "#38bdf8";
+                btnToggleRegister.style.borderColor = "var(--stroke-panel)";
+                btnToggleRegister.style.color = "var(--text-secondary)";
+                formLogin.style.display = "flex";
+                formRegister.style.display = "none";
+            });
+
+            btnToggleRegister.addEventListener("click", () => {
+                btnToggleRegister.style.borderColor = "var(--accent-blue)";
+                btnToggleRegister.style.color = "#38bdf8";
+                btnToggleLogin.style.borderColor = "var(--stroke-panel)";
+                btnToggleLogin.style.color = "var(--text-secondary)";
+                formRegister.style.display = "flex";
+                formLogin.style.display = "none";
+            });
+        }
+
+        // Form Login Handler
+        if (formLogin) {
+            formLogin.addEventListener("submit", async (e) => {
+                e.preventDefault();
+                const username = document.getElementById("login-username").value.trim();
+                const password = document.getElementById("login-password").value;
+                const statusMsg = document.getElementById("login-status-msg");
+
+                try {
+                    const res = await authFetch("/api/auth/login", {
+                        method: "POST",
+                        headers: { "Content-Type": "application/json" },
+                        body: JSON.stringify({ username, password })
+                    });
+                    const data = await res.json();
+                    if (!res.ok) {
+                        if (statusMsg) {
+                            statusMsg.textContent = data.detail || "Login failed.";
+                            statusMsg.style.display = "block";
+                        }
+                        return;
+                    }
+
+                    if (data.access_token) {
+                        localStorage.setItem(AUTH_TOKEN_KEY, data.access_token);
+                        currentAuthUser = data.user;
+                        updateUserHeaderUI(data.user);
+                        if (statusMsg) statusMsg.style.display = "none";
+                        refreshUserData();
+                    }
+                } catch (err) {
+                    if (statusMsg) {
+                        statusMsg.textContent = "Network error connecting to auth server.";
+                        statusMsg.style.display = "block";
+                    }
+                }
+            });
+        }
+
+        // Form Register Handler
+        if (formRegister) {
+            formRegister.addEventListener("submit", async (e) => {
+                e.preventDefault();
+                const username = document.getElementById("reg-username").value.trim();
+                const email = document.getElementById("reg-email").value.trim();
+                const fullName = document.getElementById("reg-fullname").value.trim();
+                const password = document.getElementById("reg-password").value;
+                const role = document.getElementById("reg-role").value.trim() || "Software Developer";
+                const statusMsg = document.getElementById("reg-status-msg");
+
+                try {
+                    const res = await authFetch("/api/auth/register", {
+                        method: "POST",
+                        headers: { "Content-Type": "application/json" },
+                        body: JSON.stringify({ username, email, password, fullName, role })
+                    });
+                    const data = await res.json();
+                    if (!res.ok) {
+                        if (statusMsg) {
+                            statusMsg.textContent = data.detail || "Registration failed.";
+                            statusMsg.style.display = "block";
+                        }
+                        return;
+                    }
+
+                    if (data.access_token) {
+                        localStorage.setItem(AUTH_TOKEN_KEY, data.access_token);
+                        currentAuthUser = data.user;
+                        updateUserHeaderUI(data.user);
+                        if (statusMsg) statusMsg.style.display = "none";
+                        refreshUserData();
+                    }
+                } catch (err) {
+                    if (statusMsg) {
+                        statusMsg.textContent = "Network error registering user.";
+                        statusMsg.style.display = "block";
+                    }
+                }
+            });
+        }
+
+        // Logout Handler
+        const btnLogout = document.getElementById("btn-auth-logout");
+        if (btnLogout) {
+            btnLogout.addEventListener("click", () => {
+                localStorage.removeItem(AUTH_TOKEN_KEY);
+                currentAuthUser = null;
+                updateUserHeaderUI(null);
+                const regMsg = document.getElementById("reg-status-msg");
+                const loginMsg = document.getElementById("login-status-msg");
+                if (regMsg) { regMsg.style.display = "none"; regMsg.textContent = ""; }
+                if (loginMsg) { loginMsg.style.display = "none"; loginMsg.textContent = ""; }
+                refreshUserData();
+            });
+        }
+
+        // Update Profile Handler
+        const btnSaveProfile = document.getElementById("btn-save-profile");
+        if (btnSaveProfile) {
+            btnSaveProfile.addEventListener("click", async () => {
+                const role = document.getElementById("user-input-role").value.trim();
+                const bio = document.getElementById("user-input-bio").value.trim();
+                const status = document.getElementById("profile-save-status");
+
+                try {
+                    const res = await authFetch("/api/user/profile", {
+                        method: "PUT",
+                        headers: getAuthHeaders(),
+                        body: JSON.stringify({ role, bio })
+                    });
+                    if (res.ok) {
+                        const updated = await res.json();
+                        currentAuthUser = updated;
+                        updateUserHeaderUI(updated);
+                        if (status) {
+                            status.style.display = "inline";
+                            setTimeout(() => { status.style.display = "none"; }, 2500);
+                        }
+                    }
+                } catch {}
+            });
+        }
+
+        // Save Goals Handler
+        const btnSaveGoals = document.getElementById("btn-save-goals");
+        if (btnSaveGoals) {
+            btnSaveGoals.addEventListener("click", async () => {
+                const hours = parseFloat(document.getElementById("goal-input-hours").value) || 4.5;
+                const distract = parseInt(document.getElementById("goal-input-distract").value, 10) || 45;
+                const score = parseInt(document.getElementById("goal-input-score").value, 10) || 85;
+                const pomWork = parseInt(document.getElementById("goal-input-pom-work").value, 10) || 25;
+                const pomBreak = parseInt(document.getElementById("goal-input-pom-break").value, 10) || 5;
+                const status = document.getElementById("goals-save-status");
+
+                try {
+                    const res = await authFetch("/api/user/goals", {
+                        method: "PUT",
+                        headers: getAuthHeaders(),
+                        body: JSON.stringify({
+                            dailyFocusHours: hours,
+                            dailyDistractionCapMinutes: distract,
+                            targetFocusScore: score,
+                            pomodoroWorkMinutes: pomWork,
+                            pomodoroBreakMinutes: pomBreak
+                        })
+                    });
+                    if (res.ok && status) {
+                        status.style.display = "inline";
+                        setTimeout(() => { status.style.display = "none"; }, 2500);
+                    }
+                } catch {}
+            });
+        }
+
+        // Add Rule Handler
+        const btnAddRule = document.getElementById("btn-add-rule");
+        if (btnAddRule) {
+            btnAddRule.addEventListener("click", async () => {
+                const domain = document.getElementById("rule-input-domain").value.trim();
+                const category = document.getElementById("rule-select-cat").value;
+                const isProductive = document.getElementById("rule-check-prod").checked;
+                if (!domain) return;
+
+                try {
+                    const res = await authFetch("/api/user/rules", {
+                        method: "POST",
+                        headers: getAuthHeaders(),
+                        body: JSON.stringify({ domain, category, isProductive })
+                    });
+                    if (res.ok) {
+                        document.getElementById("rule-input-domain").value = "";
+                        loadUserRules();
+                    }
+                } catch {}
+            });
+        }
+
+        // Check active session on initial load
+        await refreshUserData();
+    }
+
+    function updateUserHeaderUI(user) {
+        const headerName = document.getElementById("user-header-name");
+        const headerDot = document.getElementById("user-header-dot");
+
+        if (user) {
+            const first = (user.full_name || user.username || "User").split(" ")[0];
+            if (headerName) headerName.textContent = first;
+            if (headerDot) headerDot.style.background = "#10b981";
+        } else {
+            if (headerName) headerName.textContent = "Sign In";
+            if (headerDot) headerDot.style.background = "#38bdf8";
+        }
+    }
+
+    async function refreshUserData() {
+        const signedInSec = document.getElementById("user-signed-in-section");
+        const signedOutSec = document.getElementById("user-signed-out-section");
+        const streakBadge = document.getElementById("user-streak-badge");
+
+        const token = localStorage.getItem(AUTH_TOKEN_KEY);
+        if (!token) {
+            currentAuthUser = null;
+            if (signedInSec) signedInSec.style.display = "none";
+            if (signedOutSec) signedOutSec.style.display = "flex";
+            if (streakBadge) streakBadge.style.display = "none";
+            updateUserHeaderUI(null);
+            return;
+        }
+
+        try {
+            const res = await authFetch("/api/auth/me", { headers: getAuthHeaders() });
+            if (res.ok) {
+                const user = await res.json();
+                currentAuthUser = user;
+                updateUserHeaderUI(user);
+
+                if (signedInSec) signedInSec.style.display = "flex";
+                if (signedOutSec) signedOutSec.style.display = "none";
+
+                const fullNameEl = document.getElementById("user-display-fullname");
+                const emailEl = document.getElementById("user-display-email");
+                const roleEl = document.getElementById("user-display-role");
+                const avatarEl = document.getElementById("user-avatar-circle");
+                const inputRole = document.getElementById("user-input-role");
+                const inputBio = document.getElementById("user-input-bio");
+
+                if (fullNameEl) fullNameEl.textContent = user.full_name || user.username;
+                if (emailEl) emailEl.textContent = user.email;
+                if (roleEl) roleEl.textContent = `${user.role || 'Developer'} • ${user.department || 'Infosys'}`;
+                if (avatarEl) avatarEl.textContent = (user.full_name || user.username || "U")[0].toUpperCase();
+                if (inputRole) inputRole.value = user.role || "";
+                if (inputBio) inputBio.value = user.bio || "";
+
+                // Load streak badge
+                const analyticsRes = await authFetch("/api/user/analytics/summary", { headers: getAuthHeaders() });
+                if (analyticsRes.ok) {
+                    const aData = await analyticsRes.json();
+                    if (streakBadge) {
+                        streakBadge.textContent = `${aData.focus_streak_days} Day Streak`;
+                        streakBadge.style.display = "inline-block";
+                    }
+                }
+                return;
+            } else {
+                // Token invalid or expired
+                localStorage.removeItem(AUTH_TOKEN_KEY);
+            }
+        } catch {}
+
+        // Fallback: Not logged in
+        if (signedInSec) signedInSec.style.display = "none";
+        if (signedOutSec) signedOutSec.style.display = "flex";
+        if (streakBadge) streakBadge.style.display = "none";
+        updateUserHeaderUI(null);
+    }
+
+    async function loadUserGoals() {
+        try {
+            const res = await authFetch("/api/user/goals", { headers: getAuthHeaders() });
+            if (!res.ok) return;
+            const goals = await res.json();
+            const h = document.getElementById("goal-input-hours");
+            const d = document.getElementById("goal-input-distract");
+            const s = document.getElementById("goal-input-score");
+            const pw = document.getElementById("goal-input-pom-work");
+            const pb = document.getElementById("goal-input-pom-break");
+
+            if (h && goals.daily_focus_hours !== undefined) h.value = goals.daily_focus_hours;
+            if (d && goals.daily_distraction_cap_minutes !== undefined) d.value = goals.daily_distraction_cap_minutes;
+            if (s && goals.target_focus_score !== undefined) s.value = goals.target_focus_score;
+            if (pw && goals.pomodoro_work_minutes !== undefined) pw.value = goals.pomodoro_work_minutes;
+            if (pb && goals.pomodoro_break_minutes !== undefined) pb.value = goals.pomodoro_break_minutes;
+        } catch {}
+    }
+
+    async function loadUserRules() {
+        const container = document.getElementById("rules-list-container");
+        if (!container) return;
+
+        try {
+            const res = await authFetch("/api/user/rules", { headers: getAuthHeaders() });
+            if (!res.ok) return;
+            const rules = await res.json();
+            if (!Array.isArray(rules) || rules.length === 0) {
+                container.innerHTML = '<span style="font-size: 0.72rem; color: var(--text-muted); font-style: italic;">No custom rules defined yet.</span>';
+                return;
+            }
+
+            container.innerHTML = rules.map(r => `
+                <div style="display: flex; align-items: center; justify-content: space-between; background: var(--surface-elevated); padding: 6px 10px; border-radius: 6px; border: 1px solid var(--stroke-panel);">
+                    <div style="display: flex; align-items: center; gap: 8px;">
+                        <span style="font-size: 0.75rem; font-weight: 600; color: var(--text-primary); font-family: var(--font-mono);">${r.domain}</span>
+                        <span style="font-size: 0.65rem; background: rgba(56, 189, 248, 0.12); color: #38bdf8; padding: 1px 6px; border-radius: 4px;">${r.category}</span>
+                        <span style="font-size: 0.65rem; color: ${r.is_productive ? '#10b981' : '#ef4444'}; font-weight: 600;">${r.is_productive ? 'Productive' : 'Distraction'}</span>
+                    </div>
+                    <button class="btn btn-panel btn-danger-hover btn-delete-rule" data-id="${r.id}" style="font-size: 0.65rem; padding: 2px 8px;">Delete</button>
+                </div>
+            `).join("");
+
+            container.querySelectorAll(".btn-delete-rule").forEach(btn => {
+                btn.addEventListener("click", async () => {
+                    const ruleId = btn.getAttribute("data-id");
+                    if (ruleId) {
+                        await authFetch(`/api/user/rules/${ruleId}`, {
+                            method: "DELETE",
+                            headers: getAuthHeaders()
+                        });
+                        loadUserRules();
+                    }
+                });
+            });
+        } catch {}
+    }
+
+    async function loadUserBadges() {
+        const grid = document.getElementById("badges-grid-container");
+        if (!grid) return;
+
+        try {
+            const res = await authFetch("/api/user/badges", { headers: getAuthHeaders() });
+            if (!res.ok) return;
+            const badges = await res.json();
+            if (!Array.isArray(badges)) return;
+
+            grid.innerHTML = badges.map(b => `
+                <div style="background: var(--surface-elevated); border: 1px solid ${b.unlocked ? 'rgba(16, 185, 129, 0.4)' : 'var(--stroke-panel)'}; border-radius: 8px; padding: 12px; display: flex; flex-direction: column; gap: 4px; opacity: ${b.unlocked ? '1.0' : '0.5'};">
+                    <div style="display: flex; align-items: center; justify-content: space-between;">
+                        <strong style="font-size: 0.78rem; color: ${b.unlocked ? '#10b981' : 'var(--text-muted)'};">${b.name}</strong>
+                        <span style="font-size: 0.65rem; font-weight: 700; color: ${b.unlocked ? '#10b981' : 'var(--text-muted)'}; background: ${b.unlocked ? 'rgba(16, 185, 129, 0.15)' : 'rgba(255,255,255,0.05)'}; padding: 2px 6px; border-radius: 4px;">
+                            ${b.unlocked ? 'Unlocked' : 'Locked'}
+                        </span>
+                    </div>
+                    <p style="font-size: 0.7rem; color: var(--text-secondary); margin: 0; line-height: 1.35;">${b.description}</p>
+                </div>
+            `).join("");
+        } catch {}
     }
 });

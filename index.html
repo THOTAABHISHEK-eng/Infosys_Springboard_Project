@@ -52,6 +52,10 @@
 
                 <div class="action-group">
                     <span id="header-scope-indicator" class="header-scope-pill">Scope: All Activity</span>
+                    <button id="btn-user-profile" class="btn btn-panel" title="User Profile, Goals & Streaks" style="border-color:rgba(56,189,248,0.4);display:inline-flex;align-items:center;gap:6px;">
+                        <span id="user-header-dot" style="width:8px;height:8px;border-radius:50%;background:#38bdf8;"></span>
+                        <span id="user-header-name">Sign In</span>
+                    </button>
                     <button id="btn-export-csv" class="btn btn-panel" title="Export session records as CSV">
                         <svg class="btn-icon" viewBox="0 0 24 24" width="14" height="14" stroke="currentColor"
                             fill="none" stroke-width="2">
@@ -485,6 +489,96 @@
                     <pre id="fs-json"
                         style="background:#050a12;border:1px solid var(--stroke-panel);border-radius:6px;padding:10px;font-size:0.68rem;font-family:var(--font-mono);overflow:auto;max-height:220px;color:#a5b4fc;white-space:pre-wrap;">{}</pre>
                 </div>
+
+                <!-- Machine Learning Behavioral Clustering & Cognitive State Card -->
+                <div id="ml-behavior-card" style="margin-top:14px;background:var(--surface-elevated);border:1px solid var(--stroke-panel);border-radius:var(--r-md);padding:16px;display:flex;flex-direction:column;gap:12px;">
+                    <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;">
+                        <div style="display:flex;align-items:center;gap:10px;">
+                            <span style="font-size:0.75rem;font-weight:700;letter-spacing:0.04em;text-transform:uppercase;color:var(--text-muted);">ML Cognitive State:</span>
+                            <span id="ml-cluster-badge" style="display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:12px;font-size:0.75rem;font-weight:600;background:rgba(16,185,129,0.15);color:#10b981;border:1px solid rgba(16,185,129,0.3);">
+                                <span id="ml-cluster-dot" style="width:6px;height:6px;border-radius:50%;background:#10b981;"></span>
+                                <span id="ml-cluster-label">Deep Focus Flow</span>
+                            </span>
+                        </div>
+                        <div style="display:flex;align-items:center;gap:14px;font-size:0.72rem;">
+                            <span style="color:var(--text-muted);">Distraction Risk: <strong id="ml-risk-val" style="color:#10b981;">LOW</strong></span>
+                            <span style="color:var(--text-muted);">Fatigue Index: <strong id="ml-fatigue-val" style="color:#60a5fa;">0%</strong></span>
+                            <span style="color:var(--text-muted);">Backend DB: <strong id="ml-db-status" style="color:#10b981;">SQLite Active</strong></span>
+                        </div>
+                    </div>
+                    <div style="font-size:0.76rem;color:var(--text-secondary);line-height:1.45;" id="ml-cluster-desc">
+                        Sustained single-task concentration with high dwell times and minimal tab hopping.
+                    </div>
+                    <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding-top:4px;">
+                        <button id="btn-run-ml" class="btn btn-panel" style="font-size:0.74rem;padding:6px 14px;">Run Scikit-Learn Cluster Analysis</button>
+                        <a id="btn-export-csv-direct" href="/api/export/csv" download="attention_report.csv" class="btn btn-panel" style="font-size:0.74rem;padding:6px 14px;text-decoration:none;display:inline-flex;align-items:center;gap:6px;">Export SQLite CSV Report</a>
+                        <span id="ml-analysis-status" style="font-size:0.7rem;color:var(--text-muted);">Real-time K-Means centroid evaluation</span>
+                    </div>
+
+                    <!-- Machine Learning Visual Results Panel -->
+                    <div id="ml-results-wrap" style="display:none;margin-top:12px;border-top:1px solid var(--stroke-panel);padding-top:14px;display:none;flex-direction:column;gap:12px;">
+                        <!-- Subheading & Badges Row -->
+                        <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;">
+                            <div style="display:flex;align-items:center;gap:8px;">
+                                <span style="font-size:0.72rem;font-weight:700;letter-spacing:0.04em;text-transform:uppercase;color:var(--accent-blue);">Model Inference:</span>
+                                <span id="ml-engine-model" style="font-size:0.7rem;font-family:var(--font-mono);background:var(--surface-base);border:1px solid var(--stroke-panel);padding:2px 8px;border-radius:4px;color:var(--text-secondary);">K-Means (k=4 Centroids)</span>
+                                <span id="ml-active-centroid-tag" style="font-size:0.7rem;font-family:var(--font-mono);background:rgba(16,185,129,0.12);border:1px solid rgba(16,185,129,0.3);padding:2px 8px;border-radius:4px;color:#10b981;">Centroid: FLOW</span>
+                            </div>
+                            <div style="display:flex;align-items:center;gap:10px;font-size:0.72rem;">
+                                <span style="color:var(--text-muted);">Attention Metric: <strong id="ml-res-score" style="color:var(--text-primary);font-family:var(--font-mono);">100/100</strong></span>
+                                <span style="color:var(--text-muted);">Session Type: <strong id="ml-session-type" style="color:#38bdf8;">Focused Session</strong></span>
+                            </div>
+                        </div>
+
+                        <!-- 6-Dimensional Feature Vector Cards -->
+                        <div>
+                            <div style="font-size:0.68rem;text-transform:uppercase;letter-spacing:0.05em;color:var(--text-muted);margin-bottom:6px;">6-Dimensional Mathematical Feature Vector</div>
+                            <div style="display:grid;grid-template-columns:repeat(auto-fit, minmax(130px, 1fr));gap:8px;">
+                                <div style="background:var(--surface-base);border:1px solid var(--stroke-panel);border-radius:6px;padding:8px 10px;">
+                                    <div style="font-size:0.65rem;color:var(--text-muted);">Switch Velocity</div>
+                                    <div id="ml-feat-vel" style="font-size:1rem;font-weight:700;font-family:var(--font-mono);color:var(--text-primary);margin-top:2px;">0.00 <span style="font-size:0.62rem;font-weight:400;color:var(--text-muted);">sw/min</span></div>
+                                </div>
+                                <div style="background:var(--surface-base);border:1px solid var(--stroke-panel);border-radius:6px;padding:8px 10px;">
+                                    <div style="font-size:0.65rem;color:var(--text-muted);">Productive Ratio</div>
+                                    <div id="ml-feat-prod" style="font-size:1rem;font-weight:700;font-family:var(--font-mono);color:#10b981;margin-top:2px;">100%</div>
+                                </div>
+                                <div style="background:var(--surface-base);border:1px solid var(--stroke-panel);border-radius:6px;padding:8px 10px;">
+                                    <div style="font-size:0.65rem;color:var(--text-muted);">Distraction Ratio</div>
+                                    <div id="ml-feat-distract" style="font-size:1rem;font-weight:700;font-family:var(--font-mono);color:#ef4444;margin-top:2px;">0%</div>
+                                </div>
+                                <div style="background:var(--surface-base);border:1px solid var(--stroke-panel);border-radius:6px;padding:8px 10px;">
+                                    <div style="font-size:0.65rem;color:var(--text-muted);">Avg Dwell Time</div>
+                                    <div id="ml-feat-dwell" style="font-size:1rem;font-weight:700;font-family:var(--font-mono);color:var(--text-primary);margin-top:2px;">60.0s</div>
+                                </div>
+                                <div style="background:var(--surface-base);border:1px solid var(--stroke-panel);border-radius:6px;padding:8px 10px;">
+                                    <div style="font-size:0.65rem;color:var(--text-muted);">Interruption Rate</div>
+                                    <div id="ml-feat-interr" style="font-size:1rem;font-weight:700;font-family:var(--font-mono);color:var(--text-primary);margin-top:2px;">0.00 <span style="font-size:0.62rem;font-weight:400;color:var(--text-muted);">int/hr</span></div>
+                                </div>
+                                <div style="background:var(--surface-base);border:1px solid var(--stroke-panel);border-radius:6px;padding:8px 10px;">
+                                    <div style="font-size:0.65rem;color:var(--text-muted);">Category Entropy</div>
+                                    <div id="ml-feat-entropy" style="font-size:1rem;font-weight:700;font-family:var(--font-mono);color:var(--text-primary);margin-top:2px;">0.00</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Recommendations & Behavioral Advice -->
+                        <div style="background:var(--surface-base);border:1px solid var(--stroke-panel);border-radius:6px;padding:10px 12px;">
+                            <div style="font-size:0.68rem;text-transform:uppercase;letter-spacing:0.05em;color:var(--text-muted);margin-bottom:6px;">Adaptive Cognitive Recommendations</div>
+                            <ul id="ml-recs-list" style="margin:0;padding-left:18px;font-size:0.74rem;color:var(--text-secondary);display:flex;flex-direction:column;gap:4px;">
+                                <li>Optimal focus baseline active. Begin your work session to track attention telemetry.</li>
+                            </ul>
+                        </div>
+
+                        <!-- Raw JSON Telemetry Output -->
+                        <div>
+                            <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:4px;">
+                                <span style="font-size:0.68rem;text-transform:uppercase;letter-spacing:0.05em;color:var(--text-muted);">ML Telemetry Payload (JSON)</span>
+                                <button id="btn-copy-ml-json" type="button" style="background:transparent;border:none;color:var(--accent-blue);font-size:0.68rem;cursor:pointer;padding:0;">Copy JSON</button>
+                            </div>
+                            <pre id="ml-json-output" style="background:#050a12;border:1px solid var(--stroke-panel);border-radius:6px;padding:10px;font-size:0.68rem;font-family:var(--font-mono);overflow:auto;max-height:220px;color:#38bdf8;white-space:pre-wrap;margin:0;">{}</pre>
+                        </div>
+                    </div>
+                </div>
             </div>
         </section>
 
@@ -552,6 +646,153 @@
             <div class="modal-footer">
                 <span class="modal-privacy-note">Privacy: Keys never leave your machine or get sent to any server.</span>
                 <button id="modal-done-btn" class="btn btn-panel" style="border-color: var(--accent-blue); color: #38bdf8;">Done</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- =========================================================
+         USER PROFILE, AUTH & FOCUS SETTINGS MODAL (5 FEATURES)
+    ========================================================= -->
+    <div id="user-modal" class="modal-backdrop" style="display: none;">
+        <div class="modal-card" style="max-width: 560px;">
+            <div class="modal-header">
+                <div class="modal-title-wrap">
+                    <div style="display: flex; align-items: center; gap: 8px;">
+                        <h3 id="user-modal-title" class="modal-heading">User Profile & Focus Settings</h3>
+                        <span id="user-streak-badge" style="font-size: 0.7rem; font-weight: 700; color: #f59e0b; background: rgba(245, 158, 11, 0.15); border: 1px solid rgba(245, 158, 11, 0.3); padding: 2px 8px; border-radius: 10px; display: none;">1 Day Streak</span>
+                    </div>
+                    <p class="modal-subtext">Manage your profile, focus budgets, custom rules, and milestone streaks.</p>
+                </div>
+                <button id="user-modal-close-btn" class="modal-close-x" aria-label="Close dialog">&times;</button>
+            </div>
+
+            <!-- Tab Navigation -->
+            <div style="display: flex; border-bottom: 1px solid var(--stroke-panel); background: var(--surface-base); padding: 0 16px;">
+                <button id="tab-btn-auth" class="user-tab-btn" style="padding: 10px 14px; font-size: 0.75rem; font-weight: 600; color: var(--accent-blue); border: none; background: none; border-bottom: 2px solid var(--accent-blue); cursor: pointer;">Account & Profile</button>
+                <button id="tab-btn-goals" class="user-tab-btn" style="padding: 10px 14px; font-size: 0.75rem; font-weight: 600; color: var(--text-muted); border: none; background: none; border-bottom: 2px solid transparent; cursor: pointer;">Focus Goals</button>
+                <button id="tab-btn-rules" class="user-tab-btn" style="padding: 10px 14px; font-size: 0.75rem; font-weight: 600; color: var(--text-muted); border: none; background: none; border-bottom: 2px solid transparent; cursor: pointer;">Custom Rules</button>
+                <button id="tab-btn-badges" class="user-tab-btn" style="padding: 10px 14px; font-size: 0.75rem; font-weight: 600; color: var(--text-muted); border: none; background: none; border-bottom: 2px solid transparent; cursor: pointer;">Badges & Streaks</button>
+            </div>
+
+            <div class="modal-body" style="padding: 18px 20px; max-height: 420px; overflow-y: auto;">
+                <!-- Tab 1: Account & Profile -->
+                <div id="tab-content-auth">
+                    <!-- Signed In View -->
+                    <div id="user-signed-in-section" style="display: none; flex-direction: column; gap: 14px;">
+                        <div style="display: flex; align-items: center; justify-content: space-between; background: var(--surface-elevated); padding: 12px 14px; border-radius: 8px; border: 1px solid var(--stroke-panel);">
+                            <div style="display: flex; align-items: center; gap: 12px;">
+                                <div id="user-avatar-circle" style="width: 42px; height: 42px; border-radius: 50%; background: #38bdf8; display: flex; align-items: center; justify-content: center; font-weight: 700; color: #020617; font-size: 1.1rem;">U</div>
+                                <div>
+                                    <div id="user-display-fullname" style="font-size: 0.9rem; font-weight: 700; color: var(--text-primary);">Abhishek Thota</div>
+                                    <div id="user-display-email" style="font-size: 0.72rem; color: var(--text-muted);">abhi@infosys.com</div>
+                                    <span id="user-display-role" style="font-size: 0.68rem; background: rgba(56, 189, 248, 0.15); color: #38bdf8; padding: 1px 6px; border-radius: 4px;">Full Stack AI Engineer</span>
+                                </div>
+                            </div>
+                            <button id="btn-auth-logout" class="btn btn-panel btn-danger-hover" style="font-size: 0.72rem; padding: 5px 12px;">Log Out</button>
+                        </div>
+
+                        <!-- Update Profile Fields -->
+                        <div style="display: flex; flex-direction: column; gap: 8px;">
+                            <label style="font-size: 0.72rem; color: var(--text-muted);">Role / Discipline</label>
+                            <input id="user-input-role" type="text" class="key-input-field" placeholder="e.g. Software Developer, UI Designer, Student">
+                            <label style="font-size: 0.72rem; color: var(--text-muted);">Bio</label>
+                            <input id="user-input-bio" type="text" class="key-input-field" placeholder="Brief summary of your focus goals">
+                            <button id="btn-save-profile" class="btn btn-panel" style="margin-top: 6px; align-self: flex-start; font-size: 0.74rem;">Update Profile</button>
+                            <span id="profile-save-status" style="font-size: 0.7rem; color: #10b981; display: none;">Profile updated successfully!</span>
+                        </div>
+                    </div>
+
+                    <!-- Not Signed In View (Login / Register) -->
+                    <div id="user-signed-out-section" style="display: flex; flex-direction: column; gap: 12px;">
+                        <div style="display: flex; gap: 8px; margin-bottom: 4px;">
+                            <button id="btn-toggle-login" class="btn btn-panel" style="font-size: 0.74rem; flex: 1; border-color: var(--accent-blue); color: #38bdf8;">Sign In</button>
+                            <button id="btn-toggle-register" class="btn btn-panel" style="font-size: 0.74rem; flex: 1;">Create Account</button>
+                        </div>
+
+                        <!-- Login Form -->
+                        <form id="form-login" style="display: flex; flex-direction: column; gap: 10px;">
+                            <input id="login-username" type="text" class="key-input-field" placeholder="Username or Email" required>
+                            <input id="login-password" type="password" class="key-input-field" placeholder="Password" required>
+                            <button type="submit" class="btn btn-panel" style="background: rgba(56, 189, 248, 0.15); border-color: #38bdf8; color: #38bdf8; font-size: 0.78rem; padding: 8px;">Sign In</button>
+                            <span id="login-status-msg" style="font-size: 0.72rem; color: #ef4444; display: none;"></span>
+                        </form>
+
+                        <!-- Register Form (Initially Hidden) -->
+                        <form id="form-register" style="display: none; flex-direction: column; gap: 10px;">
+                            <input id="reg-username" type="text" class="key-input-field" placeholder="Username (min 3 chars)" required>
+                            <input id="reg-email" type="email" class="key-input-field" placeholder="Email address" required>
+                            <input id="reg-fullname" type="text" class="key-input-field" placeholder="Full Name">
+                            <input id="reg-password" type="password" class="key-input-field" placeholder="Password (min 6 chars)" required>
+                            <input id="reg-role" type="text" class="key-input-field" placeholder="Role (e.g. Developer, Student)">
+                            <button type="submit" class="btn btn-panel" style="background: rgba(16, 185, 129, 0.15); border-color: #10b981; color: #10b981; font-size: 0.78rem; padding: 8px;">Create Account</button>
+                            <span id="reg-status-msg" style="font-size: 0.72rem; color: #ef4444; display: none;"></span>
+                        </form>
+                    </div>
+                </div>
+
+                <!-- Tab 2: Focus Goals -->
+                <div id="tab-content-goals" style="display: none; flex-direction: column; gap: 12px;">
+                    <div>
+                        <label style="font-size: 0.72rem; color: var(--text-muted); display: block; margin-bottom: 4px;">Daily Target Focus Hours</label>
+                        <input id="goal-input-hours" type="number" step="0.5" min="1" max="16" class="key-input-field" value="4.5">
+                    </div>
+                    <div>
+                        <label style="font-size: 0.72rem; color: var(--text-muted); display: block; margin-bottom: 4px;">Daily Distraction Allowance Cap (Minutes)</label>
+                        <input id="goal-input-distract" type="number" step="5" min="0" max="300" class="key-input-field" value="45">
+                    </div>
+                    <div>
+                        <label style="font-size: 0.72rem; color: var(--text-muted); display: block; margin-bottom: 4px;">Target Focus Score</label>
+                        <input id="goal-input-score" type="number" min="50" max="100" class="key-input-field" value="85">
+                    </div>
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px;">
+                        <div>
+                            <label style="font-size: 0.72rem; color: var(--text-muted); display: block; margin-bottom: 4px;">Pomodoro Work (min)</label>
+                            <input id="goal-input-pom-work" type="number" min="5" max="90" class="key-input-field" value="25">
+                        </div>
+                        <div>
+                            <label style="font-size: 0.72rem; color: var(--text-muted); display: block; margin-bottom: 4px;">Pomodoro Break (min)</label>
+                            <input id="goal-input-pom-break" type="number" min="1" max="30" class="key-input-field" value="5">
+                        </div>
+                    </div>
+                    <button id="btn-save-goals" class="btn btn-panel" style="margin-top: 6px; font-size: 0.74rem; align-self: flex-start;">Save Focus Goals</button>
+                    <span id="goals-save-status" style="font-size: 0.7rem; color: #10b981; display: none;">Focus goals saved!</span>
+                </div>
+
+                <!-- Tab 3: Custom Rules -->
+                <div id="tab-content-rules" style="display: none; flex-direction: column; gap: 12px;">
+                    <div style="font-size: 0.72rem; color: var(--text-muted);">Define custom classifications for specific websites/domains:</div>
+                    <div style="display: grid; grid-template-columns: 2fr 1.5fr 1fr auto; gap: 6px; align-items: center;">
+                        <input id="rule-input-domain" type="text" class="key-input-field" placeholder="Domain (e.g. github.com)">
+                        <select id="rule-select-cat" class="date-select-control" style="font-size: 0.72rem; padding: 6px;">
+                            <option value="Development">Development</option>
+                            <option value="Education">Education</option>
+                            <option value="Productivity">Productivity</option>
+                            <option value="Social Media">Social Media</option>
+                            <option value="Entertainment">Entertainment</option>
+                            <option value="Shopping">Shopping</option>
+                            <option value="Other">Other</option>
+                        </select>
+                        <label style="font-size: 0.7rem; color: var(--text-secondary); display: flex; align-items: center; gap: 4px; cursor: pointer;">
+                            <input id="rule-check-prod" type="checkbox" checked> Productive
+                        </label>
+                        <button id="btn-add-rule" class="btn btn-panel" style="font-size: 0.72rem; padding: 6px 12px;">Add</button>
+                    </div>
+                    <div id="rules-list-container" style="max-height: 180px; overflow-y: auto; display: flex; flex-direction: column; gap: 6px; margin-top: 6px;">
+                        <span style="font-size: 0.72rem; color: var(--text-muted); font-style: italic;">No custom rules defined yet.</span>
+                    </div>
+                </div>
+
+                <!-- Tab 4: Badges & Streaks -->
+                <div id="tab-content-badges" style="display: none; flex-direction: column; gap: 12px;">
+                    <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px;" id="badges-grid-container">
+                        <!-- Badges dynamically rendered here -->
+                    </div>
+                </div>
+            </div>
+
+            <div class="modal-footer">
+                <span class="modal-privacy-note">All user settings and authentication records are secured in SQLite.</span>
+                <button id="user-modal-done-btn" class="btn btn-panel" style="border-color: var(--accent-blue); color: #38bdf8;">Done</button>
             </div>
         </div>
     </div>

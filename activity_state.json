@@ -1,6 +1,6 @@
 {
-  "date": "2026-11-23",
-  "timestamp": "2026-11-23T15:22:58.099658",
+  "date": "2026-11-26",
+  "timestamp": "2026-11-26T17:38:01.310163",
   "mode": "unified_system_and_browser",
   "live_focus_score": 65.0,
   "focus_score": 65,
@@ -15,163 +15,313 @@
   "distraction_diagnostics": {
     "top_distractions": {},
     "rapid_switch_hotspots": {
-      "[BROWSER] ActivityWatch: System and Brow (web)": 2,
-      "[SYSTEM] Antigravity ide": 1,
-      "[BROWSER] Untitled (web)": 1
+      "[SYSTEM] Postman": 147,
+      "[SYSTEM] Explorer": 47,
+      "[SYSTEM] Antigravity ide": 22
     },
-    "interrupted_sessions": []
+    "interrupted_sessions": [
+      {
+        "work_window": "[BROWSER] ActivityWatch (127.0.0.1:5500)",
+        "sustained_seconds": 48,
+        "interrupted_by": "Other: [SYSTEM] Explorer"
+      },
+      {
+        "work_window": "[SYSTEM] Postman",
+        "sustained_seconds": 39,
+        "interrupted_by": "Other: [SYSTEM] Antigravity ide"
+      },
+      {
+        "work_window": "[SYSTEM] Postman",
+        "sustained_seconds": 46,
+        "interrupted_by": "Other: [SYSTEM] Explorer"
+      }
+    ]
   },
   "current": {
-    "appName": "Antigravity ide",
+    "appName": "Code",
     "source": "system",
-    "category": "Other",
-    "title": "infosys_springboard - Antigravity IDE - main.py",
-    "process": "Antigravity IDE.exe",
+    "category": "Development",
+    "title": "infosys_springboard - Visual Studio Code",
+    "process": "Code.exe",
     "domain": "",
     "url": "",
-    "dwellSeconds": 1,
-    "dwellFormatted": "1s",
-    "activatedTime": "2026-11-23T15:22:57",
-    "lastUpdated": "03:22:58 PM"
+    "dwellSeconds": 2,
+    "dwellFormatted": "2s",
+    "activatedTime": "2026-11-26T17:37:59",
+    "lastUpdated": "05:38:01 PM"
   },
   "previous": {
-    "time": "15:22:55",
-    "appName": "BEFA Syllabus Overview (1)",
-    "source": "browser",
+    "time": "17:37:56",
+    "appName": "Explorer",
+    "source": "system",
     "category": "Other",
-    "title": "BEFA Syllabus Overview (1) - Brave",
-    "domain": "web",
+    "title": "Task Switching",
+    "domain": "",
     "url": "",
-    "durationSeconds": 2,
-    "durationFormatted": "2s"
+    "durationSeconds": 3,
+    "durationFormatted": "3s"
   },
   "summary": {
-    "totalActiveSeconds": 68,
-    "totalActiveFormatted": "1m 8s",
-    "totalSwitches": 6,
-    "distinctAppsCount": 5,
+    "totalActiveSeconds": 1671,
+    "totalActiveFormatted": "27m 51s",
+    "totalSwitches": 271,
+    "distinctAppsCount": 15,
     "mostUsedApp": {
-      "name": "[No Title]",
-      "source": "browser",
-      "category": "Other",
-      "totalSeconds": 53,
-      "totalFormatted": "53s",
-      "percentage": 78
+      "name": "Postman",
+      "source": "system",
+      "category": "Development",
+      "totalSeconds": 641,
+      "totalFormatted": "10m 41s",
+      "percentage": 38
     }
   },
   "appUsage": [
     {
-      "name": "[No Title]",
-      "source": "browser",
-      "domain": "web",
-      "category": "Other",
-      "totalSeconds": 53,
-      "switchCount": 1,
-      "lastSeen": "03:22:58 PM"
-    },
-    {
-      "name": "ActivityWatch: System and Brow",
-      "source": "browser",
-      "domain": "web",
-      "category": "Other",
-      "totalSeconds": 10,
-      "switchCount": 2,
-      "lastSeen": "03:22:58 PM"
+      "name": "Postman",
+      "source": "system",
+      "domain": "",
+      "category": "Development",
+      "totalSeconds": 641,
+      "switchCount": 152,
+      "lastSeen": "05:38:01 PM"
     },
     {
       "name": "Antigravity ide",
       "source": "system",
       "domain": "",
       "category": "Other",
-      "totalSeconds": 2,
-      "switchCount": 1,
-      "lastSeen": "03:22:58 PM"
+      "totalSeconds": 636,
+      "switchCount": 34,
+      "lastSeen": "05:38:01 PM"
     },
     {
-      "name": "BEFA Syllabus Overview (1)",
+      "name": "meet.google.com",
+      "source": "browser",
+      "domain": "meet.google.com",
+      "category": "Communication",
+      "totalSeconds": 160,
+      "switchCount": 3,
+      "lastSeen": "05:38:01 PM"
+    },
+    {
+      "name": "Explorer",
+      "source": "system",
+      "domain": "",
+      "category": "Other",
+      "totalSeconds": 79,
+      "switchCount": 48,
+      "lastSeen": "05:38:01 PM"
+    },
+    {
+      "name": "ActivityWatch",
+      "source": "browser",
+      "domain": "127.0.0.1:5500",
+      "category": "Development",
+      "totalSeconds": 77,
+      "switchCount": 10,
+      "lastSeen": "05:38:01 PM"
+    },
+    {
+      "name": "Code",
+      "source": "system",
+      "domain": "",
+      "category": "Development",
+      "totalSeconds": 17,
+      "switchCount": 9,
+      "lastSeen": "05:38:01 PM"
+    },
+    {
+      "name": "mail.google.com",
+      "source": "browser",
+      "domain": "mail.google.com",
+      "category": "Communication",
+      "totalSeconds": 15,
+      "switchCount": 1,
+      "lastSeen": "05:38:01 PM"
+    },
+    {
+      "name": "AI Digital Attention Managemen",
+      "source": "browser",
+      "domain": "web",
+      "category": "Other",
+      "totalSeconds": 14,
+      "switchCount": 2,
+      "lastSeen": "05:38:01 PM"
+    },
+    {
+      "name": "Windowsterminal",
+      "source": "system",
+      "domain": "",
+      "category": "Development",
+      "totalSeconds": 10,
+      "switchCount": 4,
+      "lastSeen": "05:38:01 PM"
+    },
+    {
+      "name": "Snippingtool",
+      "source": "system",
+      "domain": "",
+      "category": "Other",
+      "totalSeconds": 7,
+      "switchCount": 2,
+      "lastSeen": "05:38:01 PM"
+    },
+    {
+      "name": "Meet - sdh-iycm-umw",
+      "source": "browser",
+      "domain": "web",
+      "category": "Other",
+      "totalSeconds": 5,
+      "switchCount": 1,
+      "lastSeen": "05:38:01 PM"
+    },
+    {
+      "name": "Gmail",
+      "source": "browser",
+      "domain": "web",
+      "category": "Communication",
+      "totalSeconds": 5,
+      "switchCount": 2,
+      "lastSeen": "05:38:01 PM"
+    },
+    {
+      "name": "Searchhost",
+      "source": "system",
+      "domain": "",
+      "category": "Other",
+      "totalSeconds": 2,
+      "switchCount": 1,
+      "lastSeen": "05:38:01 PM"
+    },
+    {
+      "name": "New Tab",
       "source": "browser",
       "domain": "web",
       "category": "Other",
       "totalSeconds": 2,
       "switchCount": 1,
-      "lastSeen": "03:22:58 PM"
+      "lastSeen": "05:38:01 PM"
     },
     {
-      "name": "Untitled",
-      "source": "browser",
-      "domain": "web",
+      "name": "Shellexperiencehost",
+      "source": "system",
+      "domain": "",
       "category": "Other",
       "totalSeconds": 1,
       "switchCount": 1,
-      "lastSeen": "03:22:58 PM"
+      "lastSeen": "05:38:01 PM"
     }
   ],
   "timeline": [
     {
-      "time": "15:21:50",
-      "appName": "Antigravity ide",
+      "time": "17:34:35",
+      "appName": "Gmail",
+      "source": "browser",
+      "category": "Communication",
+      "title": "Gmail - Brave",
+      "domain": "web",
+      "url": "",
+      "durationSeconds": 1,
+      "durationFormatted": "1s"
+    },
+    {
+      "time": "17:34:36",
+      "appName": "Gmail",
+      "source": "browser",
+      "category": "Communication",
+      "title": "Inbox - thotaabhishek2006@gmail.com - Gmail - Brave",
+      "domain": "gmail.com",
+      "url": "https://gmail.com",
+      "durationSeconds": 4,
+      "durationFormatted": "4s"
+    },
+    {
+      "time": "17:34:39",
+      "appName": "mail.google.com",
+      "source": "browser",
+      "category": "Communication",
+      "title": "Inbox - thotaabhishek2006@gmail.com - Gmail - Brave",
+      "domain": "mail.google.com",
+      "url": "https://mail.google.com/mail/u/0/#inbox",
+      "durationSeconds": 15,
+      "durationFormatted": "15s"
+    },
+    {
+      "time": "17:34:54",
+      "appName": "meet.google.com",
+      "source": "browser",
+      "category": "Communication",
+      "title": "Meet - sdh-iycm-umw - Brave",
+      "domain": "meet.google.com",
+      "url": "https://meet.google.com/sdh-iycm-umw",
+      "durationSeconds": 88,
+      "durationFormatted": "1m 28s"
+    },
+    {
+      "time": "17:36:22",
+      "appName": "Postman",
       "source": "system",
-      "category": "Other",
-      "title": "infosys_springboard - Antigravity IDE - main.py",
+      "category": "Development",
+      "title": "GET Export Activity CSV - THOTA ABHISHEK's Workspace",
       "domain": "",
       "url": "",
-      "durationSeconds": 1,
-      "durationFormatted": "1s"
+      "durationSeconds": 14,
+      "durationFormatted": "14s"
     },
     {
-      "time": "15:21:51",
-      "appName": "Untitled",
+      "time": "17:36:36",
+      "appName": "meet.google.com",
       "source": "browser",
-      "category": "Other",
-      "title": "Untitled - Brave",
-      "domain": "web",
-      "url": "",
-      "durationSeconds": 1,
-      "durationFormatted": "1s"
+      "category": "Communication",
+      "title": "Meet - sdh-iycm-umw - Brave",
+      "domain": "meet.google.com",
+      "url": "https://meet.google.com/sdh-iycm-umw",
+      "durationSeconds": 63,
+      "durationFormatted": "1m 3s"
     },
     {
-      "time": "15:21:52",
-      "appName": "ActivityWatch: System and Brow",
+      "time": "17:37:39",
+      "appName": "ActivityWatch",
       "source": "browser",
-      "category": "Other",
+      "category": "Development",
       "title": "ActivityWatch: System and Browser Intelligence - Brave",
-      "domain": "web",
-      "url": "",
-      "durationSeconds": 5,
-      "durationFormatted": "5s"
+      "domain": "127.0.0.1:5500",
+      "url": "https://127.0.0.1:5500",
+      "durationSeconds": 7,
+      "durationFormatted": "7s"
     },
     {
-      "time": "15:21:57",
-      "appName": "[No Title]",
-      "source": "browser",
+      "time": "17:37:46",
+      "appName": "Explorer",
+      "source": "system",
       "category": "Other",
-      "title": "[No Title]",
-      "domain": "web",
-      "url": "",
-      "durationSeconds": 53,
-      "durationFormatted": "53s"
-    },
-    {
-      "time": "15:22:50",
-      "appName": "ActivityWatch: System and Brow",
-      "source": "browser",
-      "category": "Other",
-      "title": "ActivityWatch: System and Browser Intelligence - Brave",
-      "domain": "web",
-      "url": "",
-      "durationSeconds": 5,
-      "durationFormatted": "5s"
-    },
-    {
-      "time": "15:22:55",
-      "appName": "BEFA Syllabus Overview (1)",
-      "source": "browser",
-      "category": "Other",
-      "title": "BEFA Syllabus Overview (1) - Brave",
-      "domain": "web",
+      "title": "Task Switching",
+      "domain": "",
       "url": "",
       "durationSeconds": 2,
       "durationFormatted": "2s"
+    },
+    {
+      "time": "17:37:47",
+      "appName": "Postman",
+      "source": "system",
+      "category": "Development",
+      "title": "GET Export Activity CSV - THOTA ABHISHEK's Workspace",
+      "domain": "",
+      "url": "",
+      "durationSeconds": 9,
+      "durationFormatted": "9s"
+    },
+    {
+      "time": "17:37:56",
+      "appName": "Explorer",
+      "source": "system",
+      "category": "Other",
+      "title": "Task Switching",
+      "domain": "",
+      "url": "",
+      "durationSeconds": 3,
+      "durationFormatted": "3s"
     }
   ]
 }

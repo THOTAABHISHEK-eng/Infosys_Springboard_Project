@@ -653,7 +653,8 @@ document.addEventListener("DOMContentLoaded", () => {
             idleProgressSeconds: state.idleProgressSeconds || 0,
             idleTimeSeconds: state.idleTimeSeconds || 0,
             totalIdleSec: state.totalIdleSec || 0,
-            focusScore: computeFocusScore(state)
+            focusScore: computeFocusScore(state),
+            __isPastDay: state.__isPastDay
         });
     }
 
@@ -834,8 +835,15 @@ document.addEventListener("DOMContentLoaded", () => {
         // Focus score indicator (numeric + grade)
         // computeFocusScore returns a number; calibrating state is determined by total browsing time
         const totalBrowsingSec = totalActiveSec || 0;
-        const isCalibrating = totalBrowsingSec < 60 && !state.__isPastDay;
-        const rawScore = extra && extra.focusScore !== undefined ? extra.focusScore : computeFocusScore({ totalTabSwitches: tabSwitches, siteUsage: latestState.siteUsage, totalIdleSec: latestState.totalIdleSec });
+        const isPastDay = Boolean((extra && extra.__isPastDay) || (latestState && latestState.__isPastDay));
+        const isCalibrating = totalBrowsingSec < 60 && !isPastDay;
+        let rawScore = 100;
+        if (extra && extra.focusScore !== undefined) {
+            rawScore = typeof extra.focusScore === "object" ? (extra.focusScore.score ?? 100) : extra.focusScore;
+        } else if (latestState) {
+            const fsRes = computeFocusScore({ totalTabSwitches: tabSwitches, siteUsage: latestState.siteUsage, totalIdleSec: latestState.totalIdleSec });
+            rawScore = typeof fsRes === "object" ? (fsRes.score ?? 100) : fsRes;
+        }
         const focusScore = isCalibrating ? "--" : (rawScore + "%");
         const grade = isCalibrating ? { label: "Calibrating", color: "#f59e0b" } : focusGradeLabel(rawScore);
         if (repFocusScore) {
@@ -989,6 +997,20 @@ document.addEventListener("DOMContentLoaded", () => {
             "live_rating"
         ], res => {
             historyByDate = res.historyByDate || {};
+            if (Object.keys(historyByDate).length === 0) {
+                fetch("http://127.0.0.1:5500/activity_history.json")
+                    .then(r => r.json())
+                    .then(data => {
+                        if (data && Object.keys(data).length > 0) {
+                            historyByDate = data;
+                            if (typeof chrome !== "undefined" && chrome.storage && chrome.storage.local) {
+                                chrome.storage.local.set({ historyByDate: data });
+                            }
+                            applyDateFilter();
+                        }
+                    })
+                    .catch(() => {});
+            }
             latestState = {
                 currentWebsite: res.currentWebsite || null,
                 previousWebsite: res.previousWebsite || null,

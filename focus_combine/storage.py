@@ -15,6 +15,7 @@ class SessionStorage:
         self.session_id = f"session_{now.strftime('%Y-%m-%d_%H-%M-%S')}"
         self.file_path = os.path.join(log_dir, f"{self.session_id}.json")
         self.db_path = os.path.join(os.path.dirname(os.path.abspath(__file__)), "focusguard.db")
+        self.backend_db_path = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "backend", "attention_system.db")
         self._init_sqlite()
 
         self.data = {
@@ -78,6 +79,62 @@ class SessionStorage:
         event["event_id"] = len(self.data["events"]) + 1
         self.data["events"].append(event)
         self._save()
+
+        # Also persist to backend SQLite attention_system.db for unified REST & ML analytics
+        try:
+            if os.path.exists(os.path.dirname(self.backend_db_path)):
+                with sqlite3.connect(self.backend_db_path) as conn:
+                    cur = conn.cursor()
+                    src = event.get("source", "system")
+                    app_name = event.get("display_name") or event.get("app_name", "Unknown")
+                    dur = event.get("duration_seconds", 1)
+                    idle = event.get("idle_seconds", 0)
+                    cat = event.get("category", "OTHER")
+                    domain = event.get("domain", "")
+                    url = event.get("url", "")
+                    title = event.get("window_title", "")
+                    is_prod = cat not in ["Entertainment", "Social Media", "Shopping"]
+                    evt_id = f"{src}_{int(time.time() * 1000)}_{len(self.data['events'])}"
+                    cur.execute("""
+                        INSERT OR IGNORE INTO activity_records (
+                            event_id, session_id, source, browser_name, app_name, window_title,
+                            domain, url, event_type, category, is_productive, duration_seconds,
+                            idle_seconds, timestamp
+                        ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+                    """, (
+                        evt_id, self.session_id, src, "Google Chrome" if src == "browser" else "Desktop",
+                        app_name, title, domain, url, "WINDOW_SWITCH" if event.get("is_switch") else "DWELL",
+                        cat, 1 if is_prod else 0, dur, idle, datetime.utcnow().strftime("%Y-%m-%d %H:%M:%S")
+                    ))
+                    conn.commit()
+        except Exception:
+            pass
+
+        # Also commit to backend SQLite focus_sessions table
+        try:
+            if os.path.exists(os.path.dirname(self.backend_db_path)):
+                with sqlite3.connect(self.backend_db_path) as conn:
+                    cur = conn.cursor()
+                    cur.execute("""
+                        INSERT OR REPLACE INTO focus_sessions (
+                            session_id, goal, target_duration_minutes, actual_duration_seconds,
+                            interruptions_count, focus_score, status, start_time, end_time
+                        ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)
+                    """, (
+                        self.session_id,
+                        "Deep Focus Session",
+                        round(m.get("total_session_seconds", 0) / 60.0) or 25,
+                        m.get("total_active_seconds", 0),
+                        m.get("total_switches", 0),
+                        score_report.get("focus_score", 100.0),
+                        "COMPLETED",
+                        self.data["start_time"],
+                        self.data["end_time"]
+                    ))
+                    conn.commit()
+        except Exception:
+            pass
+
         return event
 
     def update_live_state(self, current_activity: dict, live_score_report: dict) -> None:
@@ -167,6 +224,14 @@ class SessionStorage:
                     "durationFormatted": fmt_dur(dur)
                 })
 
+            # Find the last distinct previous event that is not the current activity
+            prev_item = None
+            cur_name = cur_data.get("appName") if cur_data else None
+            for item in reversed(timeline_items):
+                if not cur_name or item.get("appName") != cur_name:
+                    prev_item = item
+                    break
+
             today_str = datetime.now().strftime("%Y-%m-%d")
             payload = {
                 "date": today_str,
@@ -178,7 +243,7 @@ class SessionStorage:
                 "penalties": live_score_report.get("penalties", {}),
                 "distraction_diagnostics": live_score_report.get("distraction_diagnostics", {}),
                 "current": cur_data,
-                "previous": timeline_items[-1] if timeline_items else None,
+                "previous": prev_item,
                 "summary": {
                     "totalActiveSeconds": total_active,
                     "totalActiveFormatted": fmt_dur(total_active),
@@ -278,6 +343,31 @@ class SessionStorage:
                         1 if ev.get("is_switch") else 0,
                     ))
                 conn.commit()
+        except Exception:
+            pass
+
+        # Also commit to backend SQLite focus_sessions table
+        try:
+            if os.path.exists(os.path.dirname(self.backend_db_path)):
+                with sqlite3.connect(self.backend_db_path) as conn:
+                    cur = conn.cursor()
+                    cur.execute("""
+                        INSERT OR REPLACE INTO focus_sessions (
+                            session_id, goal, target_duration_minutes, actual_duration_seconds,
+                            interruptions_count, focus_score, status, start_time, end_time
+                        ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)
+                    """, (
+                        self.session_id,
+                        "Deep Focus Session",
+                        round(m.get("total_session_seconds", 0) / 60.0) or 25,
+                        m.get("total_active_seconds", 0),
+                        m.get("total_switches", 0),
+                        score_report.get("focus_score", 100.0),
+                        "COMPLETED",
+                        self.data["start_time"],
+                        self.data["end_time"]
+                    ))
+                    conn.commit()
         except Exception:
             pass
 

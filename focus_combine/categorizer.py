@@ -26,6 +26,11 @@ def categorize_activity(app_name: str, window_title: str, domain: str = "") -> s
     domain_lower = (domain or "").lower().strip()
 
     if app_lower in BROWSERS:
+        if "activitywatch" in domain_lower or "127.0.0.1" in domain_lower or "localhost" in domain_lower:
+            return "Development"
+        if "activitywatch" in title_lower or "127.0.0.1" in title_lower:
+            return "Development"
+
         if title_lower in {"new tab", "untitled", "[no title]", "google chrome", "microsoft edge", "mozilla firefox"}:
             return "Other"
 

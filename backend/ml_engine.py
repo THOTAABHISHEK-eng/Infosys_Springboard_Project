@@ -104,15 +104,32 @@ class MLAttentionEngine:
         if not activities:
             return {
                 "status": "insufficient_data",
+                "method": "insufficient_data",
                 "attention_score": None,
                 "cluster": None,
+                "classification": "Insufficient Data",
+                "distraction_risk": "UNKNOWN",
+                "fatigue_index": 0,
                 "deduction_breakdown": {
                     "tab_switching": 0,
                     "category_usage": 0,
                     "idle_time": 0,
                     "focus_sessions": 0
                 },
-                "recommendations": []
+                "session_type": "No Telemetry Recorded",
+                "real_tab_switches": 0,
+                "in_tab_idle_ratio": "0.00%",
+                "analysis": "No activity data recorded yet. Begin working or browsing to generate attention telemetry.",
+                "recommendations": [
+                    "Maintain structured 25-minute Pomodoro focus intervals.",
+                    "Pre-plan research objectives before opening multiple browser tabs."
+                ],
+                "metrics": {
+                    "switch_velocity": 0.0,
+                    "productive_ratio": 0.0,
+                    "idle_ratio": 0.0,
+                    "total_dwell_min": 0.0
+                }
             }
 
         feature_data = self.extract_features(activities)
@@ -240,6 +257,25 @@ class MLAttentionEngine:
         method = "kmeans" if unique_domains >= 8 else "nearest_centroid"
         segments = [{"domain": a.get("domain"), "cluster": best_cluster["id"]} for a in activities[:5]]
 
+        # Context-collapse / distraction risk calculation
+        switch_vel = metrics["switch_velocity"]
+        interruption_rate = metrics["interruption_rate"]
+        if switch_vel > 6.0 or (distract_ratio > 0.4 and interruption_rate > 1.0):
+            distraction_risk = "HIGH"
+        elif switch_vel > 3.0 or distract_ratio > 0.2:
+            distraction_risk = "MEDIUM"
+        else:
+            distraction_risk = "LOW"
+
+        # Fatigue index (0-100)
+        total_active_mins = max(1.0, metrics["total_duration_sec"] / 60.0)
+        fatigue_raw = (min(180.0, total_active_mins) / 180.0) * 50.0
+        if metrics["avg_dwell_sec"] < 40.0 and total_active_mins > 30.0:
+            fatigue_raw += 30.0
+        if switch_vel > 5.0 and total_active_mins > 45.0:
+            fatigue_raw += 20.0
+        fatigue_index = round(min(100.0, fatigue_raw))
+
         return {
             "status": "ok",
             "method": method,
@@ -252,6 +288,8 @@ class MLAttentionEngine:
             },
             "attention_score": score,
             "classification": classification,
+            "distraction_risk": distraction_risk,
+            "fatigue_index": fatigue_index,
             "deduction_breakdown": deductions,
             "session_type": f"Multi-Tab Session ({total_records} tabs)" if total_records > 10 else f"Focused Session ({total_records} tabs)",
             "real_tab_switches": switches,

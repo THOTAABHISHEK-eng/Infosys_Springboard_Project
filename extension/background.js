@@ -142,7 +142,20 @@ function categorizeSite(domain, siteName) {
 
 // Load real persisted state from chrome.storage.local
 chrome.storage.local.get(["todayDateStr", "siteUsage", "timeline", "totalTabSwitches", "currentWebsite", "previousWebsite", "historyByDate", "idleState", "totalIdleSec", "currentIdleSec", "idleStartTime", "lastActiveTime", "isWindowFocused"], res => {
-    const history = res.historyByDate || {};
+    let history = res.historyByDate || {};
+
+    // Restore multi-day historical data if freshly installed or storage empty
+    if (Object.keys(history).length === 0) {
+        fetch("http://127.0.0.1:5500/activity_history.json")
+            .then(r => r.json())
+            .then(serverHistory => {
+                if (serverHistory && Object.keys(serverHistory).length > 0) {
+                    history = serverHistory;
+                    chrome.storage.local.set({ historyByDate: serverHistory });
+                }
+            })
+            .catch(() => {});
+    }
 
     if (res.todayDateStr === todayDateStr && res.siteUsage) {
         siteUsage = res.siteUsage || {};

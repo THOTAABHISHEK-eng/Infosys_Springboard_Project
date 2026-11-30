@@ -59,6 +59,9 @@ class WindowMonitor:
                 ("google slides", "slides.google.com", "Google Slides"),
                 ("amazon", "amazon.com", "Amazon"),
                 ("flipkart", "flipkart.com", "Flipkart"),
+                ("activitywatch", "127.0.0.1:5500", "ActivityWatch"),
+                ("127.0.0.1", "127.0.0.1:5500", "ActivityWatch"),
+                ("localhost", "localhost", "Localhost"),
             ]
 
             for keyword, domain, display_name in service_domains:
